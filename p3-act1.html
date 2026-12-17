@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Nervii spinali și ganglionii · Misiunea 03</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .general-desc { background: #eef7ff; border-left: 4px solid #145da0; border-radius: 14px; padding: 12px 15px; font-size: 0.89rem; color: #334e68; margin-bottom: 12px; }
+    .card-lead { font-size: 0.88rem; color: #52606d; margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
+    .diag { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .diag svg { max-width: 100%; height: auto; }
+    .pin { cursor: pointer; }
+
+    .num-list { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; margin-bottom: 14px; }
+    .num-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.86rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .num-btn .desc-revealed { display: block; font-weight: 500; font-size: 0.81rem; color: #166534; margin-top: 4px; }
+
+    .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .piece-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: left; color: #0f2942; }
+    .piece-btn.sel { border-color: #145da0; background: #145da0; color: #fff; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+
+    .seq-slots { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; margin-bottom: 12px; }
+    .slot { padding: 10px 12px; border-radius: 12px; border: 1.5px dashed #94a3b8; background: #fff; font-size: 0.86rem; font-weight: 700; color: #475569; }
+    .slot.filled { border-style: solid; border-color: #145da0; color: #0f2942; }
+    .slot.ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .slot.err { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .bank { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .st-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.84rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .st-btn:disabled { opacity: 0.45; cursor: default; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .grid-2, .pieces, .bank { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p3.html">← Misiunea 03</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNP</div>
+    <h1>Nervii spinali și ganglionii</h1>
+    <p class="sub">Asociază componentele nervului spinal și ganglionilor cu numerele de pe desen; descrierea apare după potrivirea corectă.</p>
+    <div class="tabs">
+      <a class="tab active" href="p3-act1.html">01 Nervii spinali &amp; ganglioni</a>
+      <a class="tab" href="p3-act2.html">02 12 nervi cranieni</a>
+      <a class="tab" href="p3-act3.html">03 Diferențe SNC vs SNP</a>
+    </div>
+
+    <section class="card">
+      <div class="general-desc">
+        <strong>Nervii spinali</strong> (31 de perechi) sunt nervi micști conectați la măduva spinării prin două rădăcini: una posterioară (senzitivă), pe care se află <strong>ganglionul spinal</strong>, și una anterioară (motorie).
+      </div>
+      <p class="card-lead">Selectează o componentă și apoi numărul ei de pe desen sau din listă.</p>
+
+      <div class="grid-2">
+        <div class="diag">
+          <svg viewBox="0 0 290 220" width="100%" role="img" aria-label="Schema nervului spinal și ganglionului spinal cu săgeți spre reperele 1..4">
+            <defs>
+              <marker id="arrSp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d" />
+              </marker>
+            </defs>
+            <rect x="6" y="6" width="278" height="208" rx="16" fill="#ffffff" />
+
+            <!-- Măduvă schematizată stânga -->
+            <rect x="64" y="46" width="24" height="128" rx="10" fill="#dbeafe" stroke="#145da0" stroke-width="2" />
+            <!-- Rădăcină posterioară (sus) -->
+            <path d="M 88 76 L 152 96" stroke="#be185d" stroke-width="2.4" fill="none" />
+            <!-- Ganglion spinal pe rădăcina posterioară -->
+            <ellipse cx="122" cy="86" rx="13" ry="8" fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+            <!-- Rădăcină anterioară (jos) -->
+            <path d="M 88 144 L 152 114" stroke="#145da0" stroke-width="2.4" fill="none" />
+            <!-- Trunchi și ramuri nerv spinal -->
+            <path d="M 152 104 L 204 104 M 204 104 L 236 84 M 204 104 L 236 124" stroke="#0f2942" stroke-width="2.4" fill="none" />
+
+            <!-- 1: Rădăcina posterioară -->
+            <g class="pin" onclick="clickNum(1)">
+              <line x1="118" y1="48" x2="104" y2="76" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrSp)" />
+              <circle cx="124" cy="38" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="124" y="42" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">1</text>
+            </g>
+
+            <!-- 2: Ganglionul spinal -->
+            <g class="pin" onclick="clickNum(2)">
+              <line x1="176" y1="54" x2="134" y2="80" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrSp)" />
+              <circle cx="187" cy="48" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="187" y="52" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">2</text>
+            </g>
+
+            <!-- 3: Rădăcina anterioară -->
+            <g class="pin" onclick="clickNum(3)">
+              <line x1="118" y1="176" x2="114" y2="136" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrSp)" />
+              <circle cx="122" cy="187" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="122" y="191" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">3</text>
+            </g>
+
+            <!-- 4: Ramurile nervului spinal -->
+            <g class="pin" onclick="clickNum(4)">
+              <line x1="246" y1="158" x2="226" y2="124" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrSp)" />
+              <circle cx="253" cy="168" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="253" y="172" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">4</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:8px;font-size:0.96rem;">Numerele de pe desen</h3>
+          <div class="num-list" id="numList"></div>
+
+          <h3 style="margin-bottom:8px;font-size:0.96rem;">Componente</h3>
+          <div class="pieces" id="pieceList"></div>
+        </div>
+      </div>
+
+      <div class="fb" id="fb1">Selectează o componentă și apoi numărul corespunzător.</div>
+      <button type="button" class="btn" onclick="hintAct1()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetAct1()">Reîncepe</button>
+    </section>
+
+    <section class="card">
+      <h2>Ordinea traseului prin nervul spinal</h2>
+      <p class="card-lead">Așază cei 4 pași în ordinea corectă a impulsului nervos.</p>
+      <div class="seq-slots" id="slots"></div>
+      <div class="bank" id="bank"></div>
+      <div class="fb" id="fb2">Selectează cei 4 pași în ordine.</div>
+      <button type="button" class="btn" onclick="checkSeq()">Verifică ordinea</button>
+      <button type="button" class="btn" onclick="hintSeq()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetSeq()">Reîncepe ordinea</button>
+    </section>
+  </main>
+
+  <script>
+    const items = [
+      { id: 1, name: 'Rădăcina posterioară (dorsală)', hint: 'Conduce fibre senzitive spre măduva spinării.', desc: 'Rădăcina senzitivă a nervului spinal, prin care impulsurile dinspre periferie se îndreaptă spre măduva spinării.' },
+      { id: 2, name: 'Ganglionul spinal', hint: 'Este situat pe rădăcina posterioară și conține corpii neuronilor senzitivi.', desc: 'Ganglion nervos periferic situat pe rădăcina dorsală, alcătuit din corpii celulari ai neuronilor senzitivi.' },
+      { id: 3, name: 'Rădăcina anterioară (ventrală)', hint: 'Conduce fibre motorii dinspre măduva spinării.', desc: 'Rădăcina motorie a nervului spinal, formată din axonii neuronilor motori din cornul anterior al măduvei.' },
+      { id: 4, name: 'Ramurile nervului spinal', hint: 'Se desprind din trunchiul nervului spinal și distribuie fibrele în corp.', desc: 'Ramificațiile prin care nervul spinal distribuie fibre senzitive și motorii către trunchi și membre.' }
+    ];
+    const order = [items[2], items[0], items[3], items[1]];
+    let sel = null, lastId = 1, done = new Set();
+
+    function setFb(id, txt, rev = false) {
+      const el = document.getElementById(id);
+      el.textContent = txt;
+      el.classList.toggle('revealed', rev);
+    }
+
+    function pickPiece(id) {
+      lastId = id;
+      const it = items.find(x => x.id === id);
+      if (done.has(id)) { setFb('fb1', '✓ ' + it.name + ': ' + it.desc, true); return; }
+      sel = id;
+      setFb('fb1', 'Componentă selectată: ' + it.name + '. Alege numărul corespunzător.');
+      render();
+    }
+
+    function clickNum(numId) {
+      lastId = numId;
+      const it = items.find(x => x.id === numId);
+      if (done.has(numId)) { setFb('fb1', '✓ ' + it.id + ' – ' + it.name + ': ' + it.desc, true); return; }
+      if (!sel) { setFb('fb1', 'Numărul ' + numId + ' a fost atins. Selectează o componentă și apoi numărul ' + numId + '.'); return; }
+      if (sel === numId) {
+        done.add(numId); sel = null;
+        setFb('fb1', '✓ Corect! ' + it.id + ' este ' + it.name + '. Descriere: ' + it.desc, true);
+      } else {
+        setFb('fb1', 'Nu se potrivește. Încearcă din nou sau apasă „💡 Indiciu de gândire”.');
+      }
+      render();
+    }
+
+    function hintAct1() {
+      const t = sel || (!done.has(lastId) ? lastId : items.find(x => !done.has(x.id))?.id);
+      if (!t) { setFb('fb1', '✓ Ai asociat toate componentele!', true); return; }
+      setFb('fb1', '💡 Indiciu de gândire: ' + items.find(x => x.id === t).hint);
+    }
+
+    function render() {
+      const nBox = document.getElementById('numList'), pBox = document.getElementById('pieceList');
+      nBox.innerHTML = ''; pBox.innerHTML = '';
+      items.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'num-btn' + (done.has(it.id) ? ' ok' : '');
+        b.innerHTML = done.has(it.id) ? `${it.id} · ${it.name} ✓<span class="desc-revealed">${it.desc}</span>` : `${it.id}`;
+        b.onclick = () => clickNum(it.id);
+        nBox.appendChild(b);
+      });
+      order.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'piece-btn' + (sel === it.id ? ' sel' : '') + (done.has(it.id) ? ' ok' : '');
+        b.textContent = it.name;
+        b.onclick = () => pickPiece(it.id);
+        pBox.appendChild(b);
+      });
+    }
+
+    function resetAct1() { sel = null; lastId = 1; done.clear(); setFb('fb1', 'Selectează o componentă și apoi numărul corespunzător.'); render(); }
+
+    const seqC = [
+      { id: 'a1', text: 'Receptorul periferic este stimulat și generează impuls nervos.' },
+      { id: 'a2', text: 'Impulsul urcă prin rădăcina posterioară (cu ganglionul spinal) spre măduvă.' },
+      { id: 'a3', text: 'Comanda motorie iese din măduvă prin rădăcina anterioară.' },
+      { id: 'a4', text: 'Ramurile nervului spinal duc comanda către mușchiul efector.' }
+    ];
+    const seqS = [seqC[2], seqC[0], seqC[3], seqC[1]];
+    let chosen = [], states = null;
+
+    function renderSeq() {
+      const sBox = document.getElementById('slots'), bBox = document.getElementById('bank');
+      sBox.innerHTML = ''; bBox.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const d = document.createElement('div');
+        let c = 'slot';
+        if (chosen[i]) c += ' filled';
+        if (states && states[i] === true) c += ' ok';
+        if (states && states[i] === false) c += ' err';
+        d.className = c;
+        d.textContent = `Pasul ${i + 1}: ` + (chosen[i] ? chosen[i].text : '— selectează —');
+        sBox.appendChild(d);
+      }
+      seqS.forEach(st => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'st-btn';
+        b.textContent = st.text;
+        b.disabled = chosen.some(x => x.id === st.id);
+        b.onclick = () => { if (chosen.length >= 4 || b.disabled) return; states = null; chosen.push(st); renderSeq(); };
+        bBox.appendChild(b);
+      });
+    }
+
+    function checkSeq() {
+      if (chosen.length < 4) { setFb('fb2', 'Selectează toți cei 4 pași înainte de verificare.'); return; }
+      states = chosen.map((x, i) => x.id === seqC[i].id);
+      if (states.every(Boolean)) setFb('fb2', '✓ Corect! Ai ordonat traseul prin nervul spinal.', true);
+      else setFb('fb2', 'Unele poziții nu sunt corecte. Încearcă din nou sau apasă „💡 Indiciu de gândire”.');
+      renderSeq();
+    }
+
+    function hintSeq() {
+      const idx = chosen.length < 4 ? chosen.length : 0;
+      const h = ['Începe cu structura care preia stimulul.', 'Intrarea senzitivă trece prin rădăcina posterioară.', 'Ieșirea motorie trece prin rădăcina anterioară.', 'Ultimul pas este transmiterea prin ramurile nervului spre efector.'];
+      setFb('fb2', '💡 Indiciu de gândire: ' + h[idx]);
+    }
+
+    function resetSeq() { chosen = []; states = null; setFb('fb2', 'Selectează cei 4 pași în ordine.'); renderSeq(); }
+
+    render();
+    renderSeq();
+  </script>
+</body>
+</html>

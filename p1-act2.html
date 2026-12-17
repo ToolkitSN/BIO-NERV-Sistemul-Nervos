@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 Tipurile de neuroni · Misiunea 01</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.45rem; margin-bottom: 10px; }
+
+    .crit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .crit-box { background: #fdf2f7; border-left: 4px solid #b8336a; border-radius: 14px; padding: 14px 16px; font-size: 0.88rem; color: #334e68; }
+    .crit-box.blue { background: #eef7ff; border-left-color: #145da0; }
+    .crit-box strong { display: block; color: #0f2942; font-size: 0.94rem; margin-bottom: 4px; }
+
+    /* Exercițiul 1: Imagini cu formele neuronilor */
+    .img-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .img-card { border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 10px; background: #f8fbff; cursor: pointer; text-align: center; }
+    .img-card.ok { border-color: #16a34a; background: #dcfce7; }
+    .img-lbl { font-size: 0.78rem; font-weight: 800; color: #334e68; margin-top: 4px; }
+
+    .type-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .t-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; color: #0f2942; }
+    .t-btn.sel { background: #145da0; color: #fff; border-color: #145da0; }
+    .t-btn.ok { background: #dcfce7; color: #14532d; border-color: #16a34a; }
+
+    /* Exercițiul 2: Tip cu descriere */
+    .ex2-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; align-items: start; }
+    .desc-list { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; }
+    .d-btn, .n-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; text-align: left; color: #0f2942; }
+    .n-btn.sel { background: #145da0; color: #fff; border-color: #145da0; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+    .n-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .fb { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .btn { margin-top: 10px; padding: 7px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.84rem; margin-right: 8px; }
+
+    @media (max-width: 820px) { .crit-grid, .img-grid, .type-row, .ex2-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p1.html">← Misiunea 01</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL NEURONULUI</div>
+    <h1>Tipurile de neuroni</h1>
+    <p class="sub">Explorează cele două criterii de clasificare ale neuronilor și rezolvă ambele exerciții de asociere.</p>
+    <div class="tabs">
+      <a class="tab" href="p1-act1.html">01 Componentele neuronului</a>
+      <a class="tab active" href="p1-act2.html">02 Tipurile de neuroni</a>
+      <a class="tab" href="p1-act3.html">03 Sinapsele</a>
+    </div>
+
+    <section class="card">
+      <div class="crit-grid">
+        <div class="crit-box">
+          <strong>1. Criteriul morfologic (după formă și prelungiri)</strong>
+          <span>• <strong>Bipolari</strong> (două prelungiri opuse)<br />• <strong>Multipolari</strong> (numeroase dendrite + un axon)<br />• <strong>Pseudounipolari</strong> (o prelungire ramificată în T)</span>
+        </div>
+        <div class="crit-box blue">
+          <strong>2. Criteriul funcțional (după rol și direcția impulsului)</strong>
+          <span>• <strong>Senzitivi (aferenți)</strong> (de la receptori spre centru)<br />• <strong>Motori (eferenți)</strong> (de la centru spre efectori)<br />• <strong>De asociație (intercalari)</strong> (între neuroni, în SNC)</span>
+        </div>
+      </div>
+
+      <h2>Exercițiul 1 · Asociază imaginea (după formă) cu tipul de neuron</h2>
+      <p style="font-size:0.88rem;color:#52606d;margin-bottom:12px;">Apasă pe un tip de neuron sau pe o imagine pentru a primi un indiciu despre acel element, apoi potrivește-le.</p>
+
+      <div class="type-row">
+        <button type="button" class="t-btn" id="t-bip" onclick="pickImgType('bip')">Neuron bipolar</button>
+        <button type="button" class="t-btn" id="t-mul" onclick="pickImgType('mul')">Neuron multipolar</button>
+        <button type="button" class="t-btn" id="t-pse" onclick="pickImgType('pse')">Neuron pseudounipolar</button>
+      </div>
+
+      <div class="img-grid">
+        <!-- Imagine A: Multipolar -->
+        <button type="button" class="img-card" id="img-mul" onclick="clickImgCard('mul')">
+          <svg viewBox="0 0 200 110" width="100%" role="img" aria-label="Imagine neuron multipolar">
+            <path d="M 52 44 L 26 22 M 52 55 L 20 55 M 52 66 L 26 88 M 64 38 L 46 16 M 64 72 L 46 94" stroke="#d97706" stroke-width="2" stroke-linecap="round" />
+            <circle cx="66" cy="55" r="16" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+            <circle cx="66" cy="55" r="6" fill="#f472b6" />
+            <line x1="82" y1="55" x2="178" y2="55" stroke="#145da0" stroke-width="2.6" />
+            <path d="M 178 55 L 192 42 M 178 55 L 192 68" stroke="#145da0" stroke-width="2" />
+          </svg>
+          <div class="img-lbl">Imaginea A</div>
+        </button>
+
+        <!-- Imagine B: Pseudounipolar -->
+        <button type="button" class="img-card" id="img-pse" onclick="clickImgCard('pse')">
+          <svg viewBox="0 0 200 110" width="100%" role="img" aria-label="Imagine neuron pseudounipolar">
+            <circle cx="100" cy="30" r="14" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+            <circle cx="100" cy="30" r="5" fill="#f472b6" />
+            <line x1="100" y1="44" x2="100" y2="66" stroke="#145da0" stroke-width="2.4" />
+            <path d="M 24 66 L 176 66" stroke="#145da0" stroke-width="2.6" />
+            <path d="M 24 66 L 14 58 M 24 66 L 14 74" stroke="#d97706" stroke-width="2" />
+            <path d="M 176 66 L 188 58 M 176 66 L 188 74" stroke="#145da0" stroke-width="2" />
+          </svg>
+          <div class="img-lbl">Imaginea B</div>
+        </button>
+
+        <!-- Imagine C: Bipolar -->
+        <button type="button" class="img-card" id="img-bip" onclick="clickImgCard('bip')">
+          <svg viewBox="0 0 200 110" width="100%" role="img" aria-label="Imagine neuron bipolar">
+            <path d="M 22 55 L 82 55" stroke="#d97706" stroke-width="2.4" />
+            <path d="M 22 55 L 12 46 M 22 55 L 12 64" stroke="#d97706" stroke-width="2" />
+            <ellipse cx="100" cy="55" rx="18" ry="12" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+            <circle cx="100" cy="55" r="5" fill="#f472b6" />
+            <line x1="118" y1="55" x2="178" y2="55" stroke="#145da0" stroke-width="2.6" />
+            <path d="M 178 55 L 190 46 M 178 55 L 190 64" stroke="#145da0" stroke-width="2" />
+          </svg>
+          <div class="img-lbl">Imaginea C</div>
+        </button>
+      </div>
+
+      <div class="fb" id="fb1">💡 Apasă pe un tip de neuron sau pe o imagine pentru un indiciu de gândire.</div>
+      <button type="button" class="btn" onclick="resetEx1()">Resetează Exercițiul 1</button>
+    </section>
+
+    <section class="card">
+      <h2>Exercițiul 2 · Asociază toate tipurile de neuroni (formă + funcție) cu descrierea lor</h2>
+      <p style="font-size:0.88rem;color:#52606d;margin-bottom:12px;">Apasă pe oricare tip de neuron sau pe oricare descriere pentru a primi indiciul corespunzător.</p>
+      <div class="ex2-grid">
+        <div class="desc-list" id="descList"></div>
+        <div class="n-list" id="nameList"></div>
+      </div>
+      <div class="fb" id="fb2">💡 Apasă pe un tip de neuron sau pe o descriere pentru un indiciu de gândire.</div>
+      <button type="button" class="btn" onclick="resetEx2()">Resetează Exercițiul 2</button>
+    </section>
+  </main>
+
+  <script>
+    const cluesAll = {
+      bip: 'Indiciu (Neuron bipolar): „bi-” indică două capete opuse; gândește-te la o celulă senzorială alungită (de ex. în retină) cu o prelungire la fiecare pol.',
+      mul: 'Indiciu (Neuron multipolar): „multi-” la nivelul prelungirilor receptoare înseamnă multe dendrite ramificate și un singur axon.',
+      pse: 'Indiciu (Neuron pseudounipolar): din corpul celular pornește o singură prelungire care se bifurcă în formă de „T”.',
+      sen: 'Indiciu (Neuron senzitiv): urmărește sensul impulsului — acesta pleacă de la un receptor și merge spre centrul nervos.',
+      mot: 'Indiciu (Neuron motor): acest neuron duce comanda de execuție dinspre centrul nervos către un mușchi sau o glandă.',
+      aso: 'Indiciu (Neuron de asociație): se află în interiorul SNC și conectează alți neuroni între ei, fără contact direct cu receptori sau efectori.'
+    };
+
+    let selImgType = null, doneImg = new Set();
+
+    function pickImgType(t) {
+      selImgType = t;
+      ['bip', 'mul', 'pse'].forEach(k => document.getElementById('t-' + k).classList.toggle('sel', k === t));
+      document.getElementById('fb1').textContent = '💡 ' + cluesAll[t];
+    }
+
+    function clickImgCard(imgKey) {
+      if (doneImg.has(imgKey)) {
+        document.getElementById('fb1').textContent = '💡 ' + cluesAll[imgKey];
+        return;
+      }
+      if (!selImgType) {
+        document.getElementById('fb1').textContent = '💡 ' + cluesAll[imgKey] + ' (Selectează acum un tip de sus și apasă din nou imaginea.)';
+        return;
+      }
+      if (selImgType === imgKey) {
+        doneImg.add(imgKey);
+        document.getElementById('img-' + imgKey).classList.add('ok');
+        document.getElementById('t-' + imgKey).classList.remove('sel');
+        document.getElementById('t-' + imgKey).classList.add('ok');
+        selImgType = null;
+        document.getElementById('fb1').textContent = 'Corect! Ai asociat imaginea cu tipul de neuron (' + doneImg.size + '/3).';
+      } else {
+        document.getElementById('fb1').textContent = 'Nu corespunde acestei imagini. 💡 ' + cluesAll[imgKey];
+      }
+    }
+
+    function resetEx1() {
+      selImgType = null; doneImg.clear();
+      ['bip', 'mul', 'pse'].forEach(k => {
+        document.getElementById('t-' + k).classList.remove('sel', 'ok');
+        document.getElementById('img-' + k).classList.remove('ok');
+      });
+      document.getElementById('fb1').textContent = '💡 Apasă pe un tip de neuron sau pe o imagine pentru un indiciu de gândire.';
+    }
+
+    // Exercițiul 2: toate tipurile (după formă + după rol funcțional)
+    const descItems = [
+      { id: 'bip', text: 'Are corp celular alungit cu două prelungiri opuse; se găsește în organe de simț precum retina.', clue: 'Indiciu despre descriere: caută tipul morfologic cu două prelungiri aflate la poli opuși.' },
+      { id: 'mul', text: 'Prezintă numeroase dendrite ramificate și un singur axon; este forma cea mai răspândită în SNC.', clue: 'Indiciu despre descriere: ce formă permite adunarea semnalelor de la foarte mulți alți neuroni?' },
+      { id: 'pse', text: 'Are o prelungire unică ce se ramifică în formă de T, caracteristică unor neuroni din ganglionii spinali.', clue: 'Indiciu despre descriere: gândește-te la ramificația în „T” care leagă periferia de centru.' },
+      { id: 'sen', text: 'Preia informația de la receptori și conduce impulsul nervos către sistemul nervos central.', clue: 'Indiciu despre descriere: direcția este dinspre periferie spre centrul nervos.' },
+      { id: 'mot', text: 'Transmite comanda elaborată în centrii nervoși către organele efectoare (mușchi sau glande).', clue: 'Indiciu despre descriere: acest tip declanșează contracția musculară sau secreția.' },
+      { id: 'aso', text: 'Face legătura între neuronii senzitivi și cei motori în interiorul sistemului nervos central.', clue: 'Indiciu despre descriere: lucrează exclusiv ca verigă internă de integrare în SNC.' }
+    ];
+
+    const nameItems = [
+      { id: 'mul', label: 'Neuron multipolar' },
+      { id: 'sen', label: 'Neuron senzitiv (aferent)' },
+      { id: 'bip', label: 'Neuron bipolar' },
+      { id: 'aso', label: 'Neuron de asociație' },
+      { id: 'pse', label: 'Neuron pseudounipolar' },
+      { id: 'mot', label: 'Neuron motor (eferent)' }
+    ];
+
+    let selDescId = null, selNameId = null, doneEx2 = new Set();
+
+    function drawEx2() {
+      const dEl = document.getElementById('descList'), nEl = document.getElementById('nameList');
+      dEl.innerHTML = ''; nEl.innerHTML = '';
+
+      descItems.forEach(d => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'd-btn' + (doneEx2.has(d.id) ? ' ok' : '');
+        const matched = nameItems.find(n => n.id === d.id);
+        b.textContent = d.text + (doneEx2.has(d.id) ? ' ✓ ' + matched.label : '');
+        b.onclick = () => {
+          selDescId = d.id;
+          document.getElementById('fb2').textContent = '💡 ' + d.clue;
+          tryMatchEx2();
+        };
+        dEl.appendChild(b);
+      });
+
+      nameItems.forEach(n => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'n-btn' + (selNameId === n.id ? ' sel' : '') + (doneEx2.has(n.id) ? ' ok' : '');
+        b.textContent = n.label;
+        b.onclick = () => {
+          if (doneEx2.has(n.id)) {
+            document.getElementById('fb2').textContent = '💡 ' + cluesAll[n.id];
+            return;
+          }
+          selNameId = n.id;
+          document.getElementById('fb2').textContent = '💡 ' + cluesAll[n.id];
+          drawEx2();
+          tryMatchEx2();
+        };
+        nEl.appendChild(b);
+      });
+    }
+
+    function tryMatchEx2() {
+      if (!selDescId || !selNameId) return;
+      if (selDescId === selNameId) {
+        doneEx2.add(selDescId);
+        document.getElementById('fb2').textContent = 'Corect! Ai asociat tipul de neuron cu descrierea sa (' + doneEx2.size + '/6).';
+      } else {
+        document.getElementById('fb2').textContent = 'Nu se potrivesc încă. Apasă pe o descriere sau pe un tip pentru a-i vedea indiciul.';
+      }
+      selDescId = null; selNameId = null;
+      drawEx2();
+    }
+
+    function resetEx2() {
+      selDescId = null; selNameId = null; doneEx2.clear();
+      document.getElementById('fb2').textContent = '💡 Apasă pe un tip de neuron sau pe o descriere pentru un indiciu de gândire.';
+      drawEx2();
+    }
+
+    drawEx2();
+  </script>
+</body>
+</html>

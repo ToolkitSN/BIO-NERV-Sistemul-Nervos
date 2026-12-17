@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 Diferențe SNC vs SNP · Misiunea 03</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .card-lead { font-size: 0.88rem; color: #52606d; margin-bottom: 16px; }
+
+    .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box-snc { background: #eef7ff; border-left: 4px solid #145da0; border-radius: 18px; padding: 18px; }
+    .box-snp { background: #fdf2f7; border-left: 4px solid #be185d; border-radius: 18px; padding: 18px; }
+    .box-snc h3, .box-snp h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .box-snc ul, .box-snp ul { padding-left: 18px; font-size: 0.88rem; color: #334e68; display: flex; flex-direction: column; gap: 6px; }
+
+    .row-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #f0f8ff; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; }
+    .row-txt { font-weight: 700; font-size: 0.86rem; color: #0f2942; }
+    .pair { display: flex; gap: 8px; }
+    .c-btn { padding: 7px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: #0f2942; }
+    .c-btn.pick-snc { background: #dbeafe; border-color: #145da0; color: #0f2942; }
+    .c-btn.pick-snp { background: #fbcfe8; border-color: #be185d; color: #831843; }
+    .c-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .comp-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p3.html">← Misiunea 03</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNP</div>
+    <h1>Diferențe între SNC și SNP</h1>
+    <p class="sub">Compară localizarea, structurile principale și rolul sistemului nervos central cu sistemul nervos periferic.</p>
+    <div class="tabs">
+      <a class="tab" href="p3-act1.html">01 Nervii spinali &amp; ganglioni</a>
+      <a class="tab" href="p3-act2.html">02 12 nervi cranieni</a>
+      <a class="tab active" href="p3-act3.html">03 Diferențe SNC vs SNP</a>
+    </div>
+
+    <section class="card">
+      <h2>Comparație rapidă: SNC vs. SNP</h2>
+      <p class="card-lead">Principalele deosebiri de alcătuire și localizare dintre cele două componente ale sistemului nervos.</p>
+      <div class="comp-grid">
+        <div class="box-snc">
+          <h3>Sistemul nervos central (SNC)</h3>
+          <ul>
+            <li><strong>Alcătuire:</strong> encefalul și măduva spinării.</li>
+            <li><strong>Protecție osoasă:</strong> cutia craniană și canalul vertebral (alături de meninge).</li>
+            <li><strong>Rol principal:</strong> integrarea, prelucrarea informațiilor și elaborarea comenzilor.</li>
+          </ul>
+        </div>
+        <div class="box-snp">
+          <h3>Sistemul nervos periferic (SNP)</h3>
+          <ul>
+            <li><strong>Alcătuire:</strong> nervi (cranieni și spinali) și ganglioni nervoși în afara SNC.</li>
+            <li><strong>Localizare:</strong> în afara cutiei craniene și a canalului vertebral, spre receptori și efectori.</li>
+            <li><strong>Rol principal:</strong> conducerea impulsurilor senzitive spre SNC și a comenzilor spre periferie.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Exercițiu de diferențiere: SNC sau SNP?</h2>
+      <p class="card-lead">Alege pentru fiecare element sau caracteristică dacă aparține de <strong>SNC</strong> sau de <strong>SNP</strong>.</p>
+      <div id="diffList"></div>
+      <div class="fb" id="fbDiff">Alege SNC sau SNP pentru fiecare afirmație și apasă „Verifică”.</div>
+      <button type="button" class="btn" onclick="checkDiff()">Verifică</button>
+      <button type="button" class="btn" onclick="hintDiff()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetDiff()">Reîncepe</button>
+    </section>
+  </main>
+
+  <script>
+    const diffItems = [
+      { id: 'd1', text: 'Ganglionul spinal situat pe rădăcina posterioară', ans: 'snp', hint: 'Este o grupare de corpuri neuronale în afara măduvei spinării.' },
+      { id: 'd2', text: 'Măduva spinării adăpostită în canalul vertebral', ans: 'snc', hint: 'Face parte din axul central de comandă și prelucrare.' },
+      { id: 'd3', text: 'Cele 12 perechi de nervi cranieni (I–XII)', ans: 'snp', hint: 'Sunt nervi periferici care pornesc spre/dinspre periferie.' },
+      { id: 'd4', text: 'Emisferele cerebrale și cerebelul', ans: 'snc', hint: 'Sunt componente ale encefalului, în cutia craniană.' },
+      { id: 'd5', text: 'Nervii spinali micști care distribuie fibre la membre și trunchi', ans: 'snp', hint: 'Realizează legătura periferică între măduvă și corp.' }
+    ];
+
+    let picks = {}, checked = false;
+
+    function setFb(txt, rev = false) {
+      const el = document.getElementById('fbDiff');
+      el.textContent = txt;
+      el.classList.toggle('revealed', rev);
+    }
+
+    function renderDiff() {
+      const box = document.getElementById('diffList');
+      box.innerHTML = '';
+      diffItems.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'row-item';
+        const sp = document.createElement('span');
+        sp.className = 'row-txt';
+        sp.textContent = it.text;
+
+        const pair = document.createElement('div');
+        pair.className = 'pair';
+
+        const bSnc = document.createElement('button');
+        bSnc.type = 'button';
+        bSnc.className = 'c-btn' + (picks[it.id] === 'snc' ? ' pick-snc' : '') + (checked && picks[it.id] === 'snc' && it.ans === 'snc' ? ' ok' : '');
+        bSnc.textContent = 'SNC';
+        bSnc.onclick = () => { checked = false; picks[it.id] = 'snc'; renderDiff(); };
+
+        const bSnp = document.createElement('button');
+        bSnp.type = 'button';
+        bSnp.className = 'c-btn' + (picks[it.id] === 'snp' ? ' pick-snp' : '') + (checked && picks[it.id] === 'snp' && it.ans === 'snp' ? ' ok' : '');
+        bSnp.textContent = 'SNP';
+        bSnp.onclick = () => { checked = false; picks[it.id] = 'snp'; renderDiff(); };
+
+        pair.appendChild(bSnc);
+        pair.appendChild(bSnp);
+        row.appendChild(sp);
+        row.appendChild(pair);
+        box.appendChild(row);
+      });
+    }
+
+    function checkDiff() {
+      if (Object.keys(picks).length < diffItems.length) {
+        setFb('Selectează SNC sau SNP pentru toate cele 5 elemente înainte de verificare.');
+        return;
+      }
+      checked = true;
+      const okCount = diffItems.filter(it => picks[it.id] === it.ans).length;
+      if (okCount === diffItems.length) {
+        setFb('✓ Foarte bine! Ai diferențiat corect toate elementele SNC și SNP (5/5).', true);
+      } else {
+        setFb(`Ai potrivit corect ${okCount} din ${diffItems.length}. Apasă „💡 Indiciu de gândire” pentru ajutor.`);
+      }
+      renderDiff();
+    }
+
+    function hintDiff() {
+      const next = diffItems.find(it => picks[it.id] !== it.ans) || diffItems[0];
+      setFb('💡 Indiciu de gândire: ' + next.hint);
+    }
+
+    function resetDiff() { picks = {}; checked = false; setFb('Alege SNC sau SNP pentru fiecare afirmație și apasă „Verifică”.'); renderDiff(); }
+
+    renderDiff();
+  </script>
+</body>
+</html>

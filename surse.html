@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surse · BIO-NERV</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f5f9fd;
+      color: #0f2942;
+      line-height: 1.62;
+      min-height: 100vh;
+    }
+    .page { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 0.9rem; }
+    .top-bar a { color: #145da0; text-decoration: none; font-weight: 700; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #0284c7; }
+
+    h1 {
+      font-size: 2.35rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #0b2540;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: #0b2540;
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: #334e68;
+      margin-bottom: 12px;
+    }
+
+    a.ref {
+      color: #145da0;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <main class="page">
+    <div class="top-bar">
+      <a href="index.html">← Înapoi la misiuni</a>
+      <a href="ghid.html">Ghid</a>
+    </div>
+
+    <div class="eyebrow"><span class="dot"></span> CREDITE ȘI VERIFICARE</div>
+    <h1>Surse</h1>
+
+    <h2>Manuale școlare · Biologie, clasa a VII-a (manuale.edu.ro)</h2>
+    <p>
+      Structura noțiunilor, terminologia școlară și exemplele didactice sunt corelate cu programa școlară de Biologie
+      pentru clasa a VII-a și cu manualele digitale disponibile pe platforma Ministerului Educației
+      <a class="ref" href="https://www.manuale.edu.ro/" target="_blank" rel="noopener">manuale.edu.ro</a>, inclusiv:
+      <strong>Manualul de Biologie clasa a VII-a — Editura Corint</strong>,
+      <strong>Manualul de Biologie clasa a VII-a — Editura CD PRESS</strong>,
+      <strong>Manualul de Biologie clasa a VII-a — Editura Paralela 45</strong>, precum și celelalte manuale aprobate
+      pentru gimnaziu publicate pe portalul educațional.
+    </p>
+
+    <h2>Misiunea 01 · Neuronul</h2>
+    <p>
+      Conținutul despre alcătuirea neuronului, conducerea impulsului nervos și sinapsă este sintetizat pentru gimnaziu
+      folosind manualele de clasa a VII-a (Corint, CD PRESS, Paralela 45) și repere din
+      <a class="ref" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue" target="_blank" rel="noopener">OpenStax — Nervous Tissue</a>.
+      Pozițiile și denumirile anatomice sunt prezentate ca modele didactice simplificate; desenele nu sunt la scară.
+    </p>
+    <p>
+      Ilustrațiile interactive ale neuronului și schemelor de lucru sunt SVG originale, realizate pentru BIO-NERV.
+      Nu sunt scanări din manuale și nu sunt imagini clinice.
+    </p>
+
+    <h2>Misiunea 02 · Sistemul nervos central</h2>
+    <p>
+      Explicațiile despre măduva spinării, encefal (emisfere cerebrale, cerebel, trunchi cerebral, diencefal) și actul/arcul
+      reflex sunt sintetizate din manualele școlare de Biologie clasa a VII-a și din
+      <a class="ref" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-1-basic-structure-and-function-of-the-nervous-system" target="_blank" rel="noopener">OpenStax — Basic Structure and Function of the Nervous System</a>.
+      Schemele sunt modele didactice simplificate, fără valori clinice.
+    </p>
+
+    <h2>Misiunea 03 · Sistemul nervos periferic</h2>
+    <p>
+      Conținutul despre nervii spinali, ganglionii nervoși, cele 12 perechi de nervi cranieni (I–XII) și diferențele
+      dintre SNC și SNP este organizat ca material didactic sintetic pe baza manualelor de Biologie clasa a VII-a de pe
+      <a class="ref" href="https://www.manuale.edu.ro/" target="_blank" rel="noopener">manuale.edu.ro</a>.
+    </p>
+    <p>
+      Ilustrațiile interactive și exercițiile sunt desenate original în cod (SVG), concepute pentru exersare.
+    </p>
+
+    <h2>Misiunea 04 · Sistemul nervos vegetativ</h2>
+    <p>
+      Referințele pentru organizarea simpatică și parasimpatică, căile vegetative și efectele asupra organelor interne
+      sunt sintetizate din manualele de Biologie clasa a VII-a (Editura Corint, CD PRESS, Paralela 45) și
+      <a class="ref" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system" target="_blank" rel="noopener">OpenStax — Divisions of the Autonomic Nervous System</a>.
+    </p>
+    <p>
+      Acest site are scop educațional și nu oferă diagnostic sau tratament medical. Revizuirea finală a conținutului
+      cu un profesor/specialist este recomandată înainte de utilizarea la clasă.
+    </p>
+  </main>
+</body>
+</html>

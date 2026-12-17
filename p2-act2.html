@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 Encefalul · Misiunea 02</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .general-desc { background: #fdf2f7; border-left: 4px solid #b8336a; border-radius: 14px; padding: 12px 15px; font-size: 0.89rem; color: #334e68; margin-bottom: 12px; }
+    .general-desc.blue { background: #eef7ff; border-left-color: #145da0; }
+    .card-lead { font-size: 0.88rem; color: #52606d; margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
+    .diag { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .diag svg { max-width: 100%; height: auto; }
+
+    .lobe-zone { cursor: pointer; transition: opacity 0.2s; }
+    .lobe-zone:hover { opacity: 0.85; }
+    .pin { cursor: pointer; }
+
+    .parts-col { display: flex; flex-direction: column; gap: 8px; }
+    .build-btn, .piece-btn, .num-btn, .case-btn {
+      padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      background: #fff; font-weight: 700; font-size: 0.85rem; text-align: left;
+      cursor: pointer; color: #0f2942;
+    }
+    .build-btn.sel, .piece-btn.sel { border-color: #145da0; background: #145da0; color: #fff; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+    .revealed-sub { display: block; font-weight: 500; font-size: 0.8rem; color: #166534; margin-top: 4px; }
+
+    .num-list { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; margin-bottom: 12px; }
+    .pieces-2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .grid-2, .pieces-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p2.html">← Misiunea 02</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNC</div>
+    <h1>Encefalul: componente și funcții</h1>
+    <p class="sub">Fiecare componentă mare a encefalului are propria provocare. Apasă „💡 Indiciu de gândire” doar atunci când vrei o întrebare-cheie.</p>
+    <div class="tabs">
+      <a class="tab" href="p2-act1.html">01 Măduva spinării</a>
+      <a class="tab active" href="p2-act2.html">02 Encefalul</a>
+      <a class="tab" href="p2-act3.html">03 Actul reflex</a>
+    </div>
+
+    <!-- EXERCIȚIUL 1: Emisferele cerebrale - Construiește harta lobilor -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h2>Exercițiul 1 · Emisferele cerebrale: construiește lobii creierului</h2>
+        <span id="s-lobes" style="font-weight:800;font-size:0.88rem;">0 / 4 lobi construiți</span>
+      </div>
+      <div class="general-desc">
+        <strong>Emisferele cerebrale</strong> formează partea cea mai voluminoasă a encefalului, acoperită la exterior de scoarța cerebrală (substanță cenușie) și împărțită convențional în lobi cu roluri senzoriale, motorii și psihice superioare.
+      </div>
+      <p class="card-lead">Alege un lob din listă și apoi apasă zona corespunzătoare de pe emisfera cerebrală pentru a-l fixa. După așezarea corectă, apare descrierea lui.</p>
+
+      <div class="grid-2">
+        <div class="diag">
+          <svg viewBox="0 0 280 185" width="100%" role="img" aria-label="Schema lobilor emisferei cerebrale">
+            <rect x="6" y="6" width="268" height="173" rx="16" fill="#ffffff" />
+
+            <!-- Lobul frontal (stânga-față) -->
+            <path id="lobe-frontal" class="lobe-zone" onclick="placeLobe('frontal')"
+                  d="M 44 102 C 40 56, 86 30, 148 34 L 148 102 Z"
+                  fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+            <text x="98" y="72" font-size="8.5" font-weight="800" fill="#334155" text-anchor="middle">Zona A</text>
+
+            <!-- Lobul parietal (sus-mijloc) -->
+            <path id="lobe-parietal" class="lobe-zone" onclick="placeLobe('parietal')"
+                  d="M 148 34 C 194 36, 224 58, 226 96 L 154 96 L 148 102 Z"
+                  fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+            <text x="184" y="70" font-size="8.5" font-weight="800" fill="#334155" text-anchor="middle">Zona B</text>
+
+            <!-- Lobul occipital (spate) -->
+            <path id="lobe-occipital" class="lobe-zone" onclick="placeLobe('occipital')"
+                  d="M 226 96 C 232 122, 218 144, 192 148 L 178 118 L 154 96 Z"
+                  fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+            <text x="200" y="122" font-size="8" font-weight="800" fill="#334155" text-anchor="middle">Zona C</text>
+
+            <!-- Lobul temporal (jos-lateral) -->
+            <path id="lobe-temporal" class="lobe-zone" onclick="placeLobe('temporal')"
+                  d="M 78 102 L 154 96 L 178 118 L 192 148 C 148 158, 92 146, 78 102 Z"
+                  fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+            <text x="134" y="130" font-size="8.5" font-weight="800" fill="#334155" text-anchor="middle">Zona D</text>
+          </svg>
+        </div>
+
+        <div class="parts-col" id="lobeButtons"></div>
+      </div>
+
+      <div class="fb" id="fb1">Selectează un lob și apoi zona de pe desen pentru a-l construi.</div>
+      <button type="button" class="btn" onclick="hintLobes()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetLobes()">Reîncepe</button>
+    </section>
+
+    <!-- EXERCIȚIUL 2: Trunchiul cerebral - Asociere număr + săgeată -> apare descrierea -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h2>Exercițiul 2 · Trunchiul cerebral: asociere și descoperire</h2>
+        <span id="s-brainstem" style="font-weight:800;font-size:0.88rem;">0 / 3 asociate</span>
+      </div>
+      <div class="general-desc blue">
+        <strong>Trunchiul cerebral</strong> leagă măduva spinării de etajele superioare ale encefalului și de cerebel; cuprinde mezencefalul, puntea și bulbul rahidian, găzduind fascicule de conducere, nuclei ai nervilor cranieni și centri vitali.
+      </div>
+      <p class="card-lead">Asociază fiecare componentă a trunchiului cerebral cu numărul ei de pe desen. Descrierea apare după potrivirea corectă.</p>
+
+      <div class="grid-2">
+        <div class="diag">
+          <svg viewBox="0 0 280 215" width="100%" role="img" aria-label="Schema trunchiului cerebral cu săgeți spre reperele 1..3">
+            <defs>
+              <marker id="arrStem" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d" />
+              </marker>
+            </defs>
+            <rect x="6" y="6" width="268" height="203" rx="16" fill="#ffffff" />
+
+            <!-- 1: Mezencefal -->
+            <path d="M 118 42 C 118 32, 162 32, 162 42 L 156 76 L 124 76 Z" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+            <!-- 2: Punte -->
+            <path d="M 122 76 C 104 82, 104 114, 124 120 L 156 120 C 174 114, 174 82, 156 76 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+            <!-- 3: Bulb rahidian -->
+            <path d="M 124 120 L 156 120 L 150 176 L 130 176 Z" fill="#dbeafe" stroke="#145da0" stroke-width="2" />
+
+            <!-- Săgeată 1: Mezencefal -->
+            <g class="pin" onclick="clickStemNum(1)">
+              <line x1="62" y1="54" x2="116" y2="54" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrStem)" />
+              <circle cx="51" cy="54" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="51" y="58" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">1</text>
+            </g>
+
+            <!-- Săgeată 2: Puntea lui Varolio -->
+            <g class="pin" onclick="clickStemNum(2)">
+              <line x1="216" y1="98" x2="174" y2="98" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrStem)" />
+              <circle cx="227" cy="98" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="227" y="102" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">2</text>
+            </g>
+
+            <!-- Săgeată 3: Bulbul rahidian -->
+            <g class="pin" onclick="clickStemNum(3)">
+              <line x1="62" y1="150" x2="126" y2="150" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrStem)" />
+              <circle cx="51" cy="150" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="51" y="154" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">3</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="num-list" id="stemNums"></div>
+          <div class="pieces-2" id="stemPieces"></div>
+        </div>
+      </div>
+
+      <div class="fb" id="fb2">Selectează o componentă a trunchiului cerebral și apoi numărul ei.</div>
+      <button type="button" class="btn" onclick="hintStem()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetStem()">Reîncepe</button>
+    </section>
+
+    <!-- EXERCIȚIUL 3: Cerebelul - Situații de coordonare și echilibru -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h2>Exercițiul 3 · Cerebelul: coordonare, echilibru și tonus</h2>
+        <span id="s-cereb" style="font-weight:800;font-size:0.88rem;">0 / 3 asociate</span>
+      </div>
+      <div class="general-desc">
+        <strong>Cerebelul</strong> este situat posterior, sub lobii occipitali și în spatele trunchiului cerebral, fiind alcătuit din două emisfere cerebeloase și vermis; reglează fin echilibrul, postura, tonusul muscular și precizia mișcărilor.
+      </div>
+      <p class="card-lead">Asociază fiecare rol al cerebelului cu situația în care se observă cel mai clar. După ce le asociezi pe toate, vei vedea componentele cerebelului.</p>
+
+      <div class="grid-2">
+        <div class="parts-col" id="cerebCases"></div>
+        <div class="parts-col" id="cerebRoles"></div>
+      </div>
+
+      <!-- Desenul cerebelului cu componentele lui, vizibil la final după asocierea corectă a tuturor -->
+      <div id="cerebFinalDiag" style="display:none;margin-top:18px;background:#eef7ff;border-radius:20px;padding:16px;text-align:center;">
+        <div style="font-size:0.86rem;font-weight:800;color:#145da0;margin-bottom:8px;">
+          Componentele cerebelului (deblocat la finalizarea exercițiului)
+        </div>
+        <svg viewBox="0 0 340 210" width="100%" style="max-width:520px;height:auto;" role="img" aria-label="Schema cerebelului cu componentele sale">
+          <rect x="6" y="6" width="328" height="198" rx="16" fill="#ffffff" />
+
+          <!-- Emisfera cerebeloasă -->
+          <path d="M 118 46 C 72 48, 50 84, 58 124 C 66 156, 102 166, 146 160 L 146 46 Z"
+                fill="#dbeafe" stroke="#145da0" stroke-width="2" />
+
+          <!-- Vermis (porțiunea mediană) -->
+          <path d="M 146 44 L 184 44 L 184 160 L 146 160 Z"
+                fill="#fde68a" stroke="#d97706" stroke-width="2" />
+
+          <!-- Scoarță cerebeloasă (substanță cenușie la periferie) -->
+          <path d="M 184 46 C 230 48, 252 84, 244 124 C 236 156, 206 164, 184 160 Z"
+                fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+
+          <!-- Substanță albă ("arborele vieții") în interior -->
+          <path d="M 184 118 L 218 96 M 184 118 L 222 122 M 184 118 L 212 142 M 202 106 L 228 84 M 204 120 L 232 110"
+                stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M 184 118 L 218 96 M 184 118 L 222 122 M 184 118 L 212 142 M 202 106 L 228 84 M 204 120 L 232 110"
+                stroke="#145da0" stroke-width="1.3" stroke-linecap="round" />
+
+          <!-- Pedunculi cerebeloși (legătura spre trunchiul cerebral) -->
+          <rect x="132" y="160" width="22" height="24" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+          <rect x="164" y="160" width="22" height="24" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+
+          <!-- Etichete componente -->
+          <text x="96" y="34" font-size="7.5" font-weight="800" fill="#145da0" text-anchor="middle">Emisferă cerebeloasă</text>
+          <text x="165" y="34" font-size="7.5" font-weight="800" fill="#b45309" text-anchor="middle">Vermis</text>
+          <text x="268" y="88" font-size="7.5" font-weight="800" fill="#be185d" text-anchor="middle">Substanță cenușie</text>
+          <text x="268" y="97" font-size="6.8" font-weight="700" fill="#9d174d" text-anchor="middle">(scoarță)</text>
+          <text x="268" y="128" font-size="7.5" font-weight="800" fill="#145da0" text-anchor="middle">Substanță albă</text>
+          <text x="268" y="137" font-size="6.8" font-weight="700" fill="#0369a1" text-anchor="middle">(arborele vieții)</text>
+          <text x="159" y="197" font-size="7.5" font-weight="800" fill="#334155" text-anchor="middle">Pedunculi cerebeloși</text>
+        </svg>
+      </div>
+
+      <div class="fb" id="fb3">Selectează un rol al cerebelului și apoi situația potrivită.</div>
+      <button type="button" class="btn" onclick="hintCereb()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetCereb()">Reîncepe</button>
+    </section>
+  </main>
+
+  <script>
+    // EXERCIȚIUL 1: Lobii creierului (construiește harta)
+    const lobesData = [
+      {
+        id: 'frontal',
+        name: 'Lobul frontal',
+        color: '#fde68a',
+        stroke: '#d97706',
+        hint: 'Se află în partea anterioară (din față) a emisferei și este implicat în decizie, planificare și motricitate voluntară.',
+        desc: 'Situat în partea anterioară a emisferei cerebrale; coordonează mișcările voluntare, gândirea, atenția și luarea deciziilor.'
+      },
+      {
+        id: 'parietal',
+        name: 'Lobul parietal',
+        color: '#bae6fd',
+        stroke: '#0284c7',
+        hint: 'Ocupă partea superioară-posterioară și prelucrează sensibilitatea somato-senzorială (atingere, presiune, poziție).',
+        desc: 'Situat în partea superioară a emisferei; integrează informații somato-senzoriale (tact, temperatură, durere, propriocepție) și relații spațiale.'
+      },
+      {
+        id: 'occipital',
+        name: 'Lobul occipital',
+        color: '#fbcfe8',
+        stroke: '#be185d',
+        hint: 'Se află la polul posterior („la ceafă”) și este centrul principal al vederii.',
+        desc: 'Situat la polul posterior al emisferei cerebrale; găzduiește ariile vizuale unde sunt analizate imaginile.'
+      },
+      {
+        id: 'temporal',
+        name: 'Lobul temporal',
+        color: '#bbf7d0',
+        stroke: '#15803d',
+        hint: 'Este situat în partea inferioară-laterală (în dreptul tâmplei) și este legat de auz, limbaj și memorie.',
+        desc: 'Situat în partea inferioară a emisferei; prelucrează stimulii auditivi, înțelegerea vorbirii și procese de memorie.'
+      }
+    ];
+
+    let selLobe = null, lastLobeId = 'frontal', builtLobes = new Set();
+
+    function setFb(elId, txt, rev = false) {
+      const el = document.getElementById(elId);
+      el.textContent = txt;
+      el.classList.toggle('revealed', rev);
+    }
+
+    function pickLobe(id) {
+      lastLobeId = id;
+      const item = lobesData.find(x => x.id === id);
+      if (builtLobes.has(id)) {
+        setFb('fb1', '✓ ' + item.name + ': ' + item.desc, true);
+        return;
+      }
+      selLobe = id;
+      setFb('fb1', 'Ai ales „' + item.name + '”. Apasă zona corespunzătoare de pe emisferă pentru a-l fixa.');
+      renderLobes();
+    }
+
+    function placeLobe(zoneId) {
+      lastLobeId = zoneId;
+      const zoneItem = lobesData.find(x => x.id === zoneId);
+      if (builtLobes.has(zoneId)) {
+        setFb('fb1', '✓ ' + zoneItem.name + ': ' + zoneItem.desc, true);
+        return;
+      }
+      if (!selLobe) {
+        setFb('fb1', 'Selectează mai întâi un lob din listă, apoi apasă zona de pe desen.');
+        return;
+      }
+      if (selLobe === zoneId) {
+        builtLobes.add(zoneId);
+        selLobe = null;
+        setFb('fb1', '✓ Ai construit ' + zoneItem.name + '! Descriere: ' + zoneItem.desc, true);
+      } else {
+        setFb('fb1', 'Nu este zona corectă pentru acest lob. Încearcă altă zonă sau apasă „💡 Indiciu de gândire”.');
+      }
+      renderLobes();
+    }
+
+    function hintLobes() {
+      const id = selLobe || (!builtLobes.has(lastLobeId) ? lastLobeId : lobesData.find(x => !builtLobes.has(x.id))?.id);
+      if (!id) { setFb('fb1', '✓ Ai construit toți cei 4 lobi ai emisferei!', true); return; }
+      setFb('fb1', '💡 Indiciu de gândire: ' + lobesData.find(x => x.id === id).hint);
+    }
+
+    function renderLobes() {
+      const box = document.getElementById('lobeButtons');
+      box.innerHTML = '';
+      lobesData.forEach(item => {
+        const path = document.getElementById('lobe-' + item.id);
+        if (builtLobes.has(item.id)) {
+          path.setAttribute('fill', item.color);
+          path.setAttribute('stroke', item.stroke);
+        } else {
+          path.setAttribute('fill', '#e2e8f0');
+          path.setAttribute('stroke', '#475569');
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'build-btn' + (selLobe === item.id ? ' sel' : '') + (builtLobes.has(item.id) ? ' ok' : '');
+        btn.innerHTML = item.name + (builtLobes.has(item.id) ? ` ✓<span class="revealed-sub">${item.desc}</span>` : '');
+        btn.onclick = () => pickLobe(item.id);
+        box.appendChild(btn);
+      });
+      document.getElementById('s-lobes').textContent = builtLobes.size + ' / 4 lobi construiți';
+    }
+
+    function resetLobes() {
+      selLobe = null; lastLobeId = 'frontal'; builtLobes.clear();
+      setFb('fb1', 'Selectează un lob și apoi zona de pe desen pentru a-l construi.');
+      renderLobes();
+    }
+
+    // EXERCIȚIUL 2: Trunchiul cerebral (asociere număr + săgeată -> apare descrierea)
+    const stemData = [
+      {
+        id: 1,
+        name: 'Mezencefal',
+        hint: 'Este partea superioară a trunchiului cerebral, situată chiar sub diencefal/emisfere.',
+        desc: 'Segmentul superior al trunchiului cerebral; conține nuclei motori și de releu implicați în mișcări oculare și reflexe senzoriale.'
+      },
+      {
+        id: 2,
+        name: 'Puntea lui Varolio',
+        hint: 'Are aspect bombat pe față și face punte de legătură cu cerebelul aflat în spate.',
+        desc: 'Porțiunea mijlocie, bombată, a trunchiului cerebral; realizează conexiuni importante între cerebel, măduvă și etajele superioare.'
+      },
+      {
+        id: 3,
+        name: 'Bulbul rahidian',
+        hint: 'Este partea inferioară a trunchiului cerebral, în continuarea măduvei spinării, cu centri vitali.',
+        desc: 'Porțiunea inferioară a trunchiului cerebral, în continuarea măduvei spinării; conține centrii vitali (cardiovascular, respirator) și reflexe de apărare.'
+      }
+    ];
+    const stemOrder = [stemData[1], stemData[2], stemData[0]];
+    let selStem = null, lastStemId = 1, doneStem = new Set();
+
+    function pickStem(id) {
+      lastStemId = id;
+      const item = stemData.find(x => x.id === id);
+      if (doneStem.has(id)) { setFb('fb2', '✓ ' + item.name + ': ' + item.desc, true); return; }
+      selStem = id;
+      setFb('fb2', 'Componentă selectată: ' + item.name + '. Alege numărul ei de pe desen sau din listă.');
+      renderStem();
+    }
+
+    function clickStemNum(numId) {
+      lastStemId = numId;
+      const item = stemData.find(x => x.id === numId);
+      if (doneStem.has(numId)) { setFb('fb2', '✓ ' + numId + ' – ' + item.name + ': ' + item.desc, true); return; }
+      if (!selStem) { setFb('fb2', 'Numărul ' + numId + ' a fost atins. Selectează o componentă și apoi numărul ' + numId + '.'); return; }
+      if (selStem === numId) {
+        doneStem.add(numId); selStem = null;
+        setFb('fb2', '✓ Corect! ' + numId + ' este ' + item.name + '. Descriere: ' + item.desc, true);
+      } else {
+        setFb('fb2', 'Nu se potrivește. Încearcă din nou sau apasă „💡 Indiciu de gândire”.');
+      }
+      renderStem();
+    }
+
+    function hintStem() {
+      const id = selStem || (!doneStem.has(lastStemId) ? lastStemId : stemData.find(x => !doneStem.has(x.id))?.id);
+      if (!id) { setFb('fb2', '✓ Ai asociat toate cele 3 componente ale trunchiului cerebral!', true); return; }
+      setFb('fb2', '💡 Indiciu de gândire: ' + stemData.find(x => x.id === id).hint);
+    }
+
+    function renderStem() {
+      const nBox = document.getElementById('stemNums'), pBox = document.getElementById('stemPieces');
+      nBox.innerHTML = ''; pBox.innerHTML = '';
+      stemData.forEach(item => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'num-btn' + (doneStem.has(item.id) ? ' ok' : '');
+        b.innerHTML = doneStem.has(item.id)
+          ? `${item.id} · ${item.name} ✓<span class="revealed-sub">${item.desc}</span>`
+          : `${item.id}`;
+        b.onclick = () => clickStemNum(item.id);
+        nBox.appendChild(b);
+      });
+      stemOrder.forEach(item => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'piece-btn' + (selStem === item.id ? ' sel' : '') + (doneStem.has(item.id) ? ' ok' : '');
+        b.textContent = item.name;
+        b.onclick = () => pickStem(item.id);
+        pBox.appendChild(b);
+      });
+      document.getElementById('s-brainstem').textContent = doneStem.size + ' / 3 asociate';
+    }
+
+    function resetStem() {
+      selStem = null; lastStemId = 1; doneStem.clear();
+      setFb('fb2', 'Selectează o componentă a trunchiului cerebral și apoi numărul ei.');
+      renderStem();
+    }
+
+    // EXERCIȚIUL 3: Cerebelul
+    const cerebData = [
+      {
+        id: 'coord',
+        role: 'Coordonarea mișcărilor fine',
+        caseText: 'Degetele ating precis o țintă mică fără tremurături excesive sau depășirea țintei.',
+        hint: 'Gândește-te la ajustarea fină și cursivă a mișcărilor pe parcursul execuției lor.'
+      },
+      {
+        id: 'eq',
+        role: 'Echilibrul și postura corpului',
+        caseText: 'Menținerea poziției verticale pe o suprafață îngustă când apar mici înclinări laterale.',
+        hint: 'Ce funcție cerebeloasă corectează rapid oscilațiile de postură?'
+      },
+      {
+        id: 'tonus',
+        role: 'Reglarea tonusului muscular',
+        caseText: 'Mușchii păstrează o ușoară tensiune de repaus pregătită pentru acțiune.',
+        hint: 'Este starea de ușoară contracție bazală a mușchilor în repaus.'
+      }
+    ];
+    const cerebOrder = [cerebData[1], cerebData[2], cerebData[0]];
+    let selCereb = null, lastCerebId = 'coord', doneCereb = new Set();
+
+    function pickCerebRole(id) {
+      lastCerebId = id;
+      const item = cerebData.find(x => x.id === id);
+      if (doneCereb.has(id)) { setFb('fb3', '✓ ' + item.role + ': ' + item.caseText, true); return; }
+      selCereb = id;
+      setFb('fb3', 'Rol selectat: ' + item.role + '. Apasă situația corespunzătoare.');
+      renderCereb();
+    }
+
+    function pickCerebCase(id) {
+      lastCerebId = id;
+      const item = cerebData.find(x => x.id === id);
+      if (doneCereb.has(id)) { setFb('fb3', '✓ ' + item.role + ': ' + item.caseText, true); return; }
+      if (!selCereb) { setFb('fb3', 'Selectează mai întâi un rol al cerebelului, apoi situația potrivită.'); return; }
+      if (selCereb === id) {
+        doneCereb.add(id); selCereb = null;
+        setFb('fb3', '✓ Corect! ' + item.role + ' se potrivește cu situația aleasă.', true);
+      } else {
+        setFb('fb3', 'Nu se potrivește. Încearcă altă situație sau apasă „💡 Indiciu de gândire”.');
+      }
+      renderCereb();
+    }
+
+    function hintCereb() {
+      const id = selCereb || (!doneCereb.has(lastCerebId) ? lastCerebId : cerebData.find(x => !doneCereb.has(x.id))?.id);
+      if (!id) { setFb('fb3', '✓ Ai asociat toate rolurile cerebelului!', true); return; }
+      setFb('fb3', '💡 Indiciu de gândire: ' + cerebData.find(x => x.id === id).hint);
+    }
+
+    function renderCereb() {
+      const rBox = document.getElementById('cerebRoles'), cBox = document.getElementById('cerebCases');
+      rBox.innerHTML = ''; cBox.innerHTML = '';
+      cerebOrder.forEach(item => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'piece-btn' + (selCereb === item.id ? ' sel' : '') + (doneCereb.has(item.id) ? ' ok' : '');
+        b.textContent = item.role;
+        b.onclick = () => pickCerebRole(item.id);
+        rBox.appendChild(b);
+      });
+      cerebData.forEach(item => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'case-btn' + (doneCereb.has(item.id) ? ' ok' : '');
+        b.textContent = item.caseText + (doneCereb.has(item.id) ? ' ✓ ' + item.role : '');
+        b.onclick = () => pickCerebCase(item.id);
+        cBox.appendChild(b);
+      });
+      document.getElementById('s-cereb').textContent = doneCereb.size + ' / 3 asociate';
+      document.getElementById('cerebFinalDiag').style.display = (doneCereb.size === cerebData.length) ? 'block' : 'none';
+    }
+
+    function resetCereb() {
+      selCereb = null; lastCerebId = 'coord'; doneCereb.clear();
+      document.getElementById('cerebFinalDiag').style.display = 'none';
+      setFb('fb3', 'Selectează un rol al cerebelului și apoi situația potrivită.');
+      renderCereb();
+    }
+
+    renderLobes();
+    renderStem();
+    renderCereb();
+  </script>
+</body>
+</html>

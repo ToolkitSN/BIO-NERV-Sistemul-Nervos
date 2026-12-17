@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 Sinapsele · Misiunea 01</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.5rem; margin-bottom: 12px; }
+
+    .syn-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+    .syn-svg { background: #eef7ff; border-radius: 20px; padding: 14px; text-align: center; }
+    .part-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .p-pill { padding: 7px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: #0f2942; }
+    .p-pill.active { background: #145da0; color: #fff; border-color: #145da0; }
+    .info-box { background: #fdf2f7; border-left: 4px solid #b8336a; border-radius: 16px; padding: 16px 18px; }
+
+    .m-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: start; }
+    .desc-col { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; }
+    .d-btn, .k-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; text-align: left; color: #0f2942; }
+    .k-btn.sel { border-color: #145da0; background: #145da0; color: #fff; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+    .keys { display: flex; flex-direction: column; gap: 8px; }
+
+    .fb { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .btn { margin-top: 10px; padding: 7px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.84rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .syn-layout, .m-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p1.html">← Misiunea 01</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL NEURONULUI</div>
+    <h1>Sinapsele: structură, tipuri și deducție</h1>
+    <p class="sub">Apasă pe componentele sinapsei pentru a le evidenția în schemă, apoi rezolvă cele două exerciții.</p>
+    <div class="tabs">
+      <a class="tab" href="p1-act1.html">01 Componentele neuronului</a>
+      <a class="tab" href="p1-act2.html">02 Tipurile de neuroni</a>
+      <a class="tab active" href="p1-act3.html">03 Sinapsele</a>
+    </div>
+
+    <!-- Schemă detaliată cu schimbare de culoare la selecție -->
+    <section class="card">
+      <h2>Explorator vizual: componentele sinapsei chimice</h2>
+      <div class="syn-layout">
+        <div class="syn-svg">
+          <svg viewBox="0 0 260 245" width="100%" role="img" aria-label="Schema detaliată a sinapsei chimice">
+            <rect x="6" y="6" width="248" height="233" rx="16" fill="#ffffff" />
+
+            <!-- Axon presinaptic -->
+            <path d="M 130 14 L 130 58" stroke="#64748b" stroke-width="14" stroke-linecap="round" />
+
+            <!-- 1. Buton presinaptic -->
+            <g id="svg-presyn">
+              <path d="M 86 58 C 86 42, 174 42, 174 58 C 174 96, 156 116, 130 116 C 104 116, 86 96, 86 58 Z"
+                    fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2" />
+              <!-- Mitocondrie -->
+              <ellipse cx="106" cy="70" rx="11" ry="6.5" transform="rotate(-18 106 70)" fill="#fef08a" stroke="#ca8a04" stroke-width="1.3" />
+            </g>
+
+            <!-- 2. Vezicule sinaptice și neurotransmițători -->
+            <g id="svg-vesicles">
+              <circle cx="136" cy="68" r="7" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+              <circle cx="135" cy="68" r="2" fill="#be185d" />
+              <circle cx="149" cy="84" r="7" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+              <circle cx="149" cy="84" r="2" fill="#be185d" />
+              <circle cx="122" cy="96" r="7.5" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+              <circle cx="122" cy="96" r="2" fill="#be185d" />
+              <!-- Molecule eliberate în fantă -->
+              <circle cx="114" cy="126" r="2.6" fill="#be185d" />
+              <circle cx="128" cy="130" r="2.6" fill="#be185d" />
+              <circle cx="142" cy="125" r="2.6" fill="#be185d" />
+            </g>
+
+            <!-- 3. Fantă sinaptică -->
+            <g id="svg-cleft">
+              <rect x="78" y="117" width="104" height="22" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
+              <text x="196" y="131" font-size="6.8" font-weight="800" fill="#475569">Fantă sinaptică</text>
+            </g>
+
+            <!-- 4. Membrană postsinaptică + receptori -->
+            <g id="svg-postsyn">
+              <path d="M 62 162 Q 130 134 198 162 L 198 224 L 62 224 Z" fill="#fce7f3" stroke="#be185d" stroke-width="2.2" />
+              <!-- Receptori transmembranari -->
+              <path d="M 104 143 L 104 156 L 114 156 L 114 143" fill="#ffffff" stroke="#9d174d" stroke-width="1.8" />
+              <path d="M 125 140 L 125 153 L 135 153 L 135 140" fill="#ffffff" stroke="#9d174d" stroke-width="1.8" />
+              <path d="M 146 144 L 146 157 L 156 157 L 156 144" fill="#ffffff" stroke="#9d174d" stroke-width="1.8" />
+              <text x="130" y="192" font-size="7.5" font-weight="800" fill="#831843" text-anchor="middle">MEMBRANĂ POSTSINAPTICĂ</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="part-pills">
+            <button type="button" class="p-pill active" id="sp-presyn" onclick="selectSynPart('presyn')">1. Buton presinaptic</button>
+            <button type="button" class="p-pill" id="sp-vesicles" onclick="selectSynPart('vesicles')">2. Vezicule &amp; mediatori</button>
+            <button type="button" class="p-pill" id="sp-cleft" onclick="selectSynPart('cleft')">3. Fantă sinaptică</button>
+            <button type="button" class="p-pill" id="sp-postsyn" onclick="selectSynPart('postsyn')">4. Receptori postsinaptici</button>
+          </div>
+
+          <div class="info-box">
+            <h3 id="syn-title" style="font-size:1.22rem;margin-bottom:6px;">1. Buton presinaptic</h3>
+            <p id="syn-desc" style="font-size:0.88rem;color:#334e68;margin-bottom:8px;">Terminația dilatată a axonului, bogată în mitocondrii (pentru energia necesară transportului și eliberării) și vezicule sinaptice.</p>
+            <div id="syn-clue" style="font-size:0.84rem;font-weight:700;color:#9d174d;">💡 Indiciu de gândire: de ce are nevoie această zonă de multe mitocondrii atunci când sosesc impulsuri repetate?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exercițiul 1: Asocierea componentelor și rolurilor -->
+    <section class="card">
+      <h2>Exercițiul 1 · Asocierea componentelor sinaptice cu rolul lor</h2>
+      <p style="font-size:0.88rem;color:#52606d;margin-bottom:12px;">Apasă pe un element sau pe o descriere pentru un indiciu despre acel element, apoi potrivește-le.</p>
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:800;font-size:0.88rem;">
+        <span id="l1">♥♥♥ · 3 vieți</span>
+        <span id="s1">0 / 4 potriviri</span>
+      </div>
+      <div class="m-grid">
+        <div class="desc-col" id="ex1-desc"></div>
+        <div class="keys" id="ex1-keys"></div>
+      </div>
+      <div class="fb" id="fb1">💡 Apasă pe o componentă sau pe o descriere pentru un indiciu de gândire.</div>
+      <button type="button" class="btn" onclick="resetEx1()">Resetează Exercițiul 1</button>
+    </section>
+
+    <!-- Exercițiul 2: Tipurile de sinapse -->
+    <section class="card">
+      <h2>Exercițiul 2 · Tipurile de sinapse</h2>
+      <p style="font-size:0.88rem;color:#52606d;margin-bottom:12px;">Asociază fiecare tip de sinapsă cu descrierea sa. Apasă pe orice element pentru un indiciu de gândire.</p>
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:800;font-size:0.88rem;">
+        <span id="l2">♥♥♥ · 3 vieți</span>
+        <span id="s2">0 / 4 potriviri</span>
+      </div>
+      <div class="m-grid">
+        <div class="desc-col" id="ex2-desc"></div>
+        <div class="keys" id="ex2-keys"></div>
+      </div>
+      <div class="fb" id="fb2">💡 Apasă pe un tip de sinapsă sau pe o descriere pentru un indiciu de gândire.</div>
+      <button type="button" class="btn" onclick="resetEx2()">Resetează Exercițiul 2</button>
+    </section>
+  </main>
+
+  <script>
+    const synPartsData = {
+      presyn: {
+        t: '1. Buton presinaptic',
+        d: 'Terminația dilatată a axonului, bogată în mitocondrii și vezicule sinaptice, unde sosește impulsul nervos.',
+        c: '💡 Indiciu de gândire: de ce are nevoie această zonă de multe mitocondrii atunci când sosesc impulsuri repetate?',
+        applyStyle: () => {
+          document.getElementById('svg-presyn').querySelector('path').setAttribute('fill', '#fde68a');
+          document.getElementById('svg-presyn').querySelector('path').setAttribute('stroke', '#d97706');
+        }
+      },
+      vesicles: {
+        t: '2. Vezicule & mediatori chimici',
+        d: 'Veziculele fuzionează cu membrana presinaptică și eliberează neurotransmițători în spațiul dintre celule.',
+        c: '💡 Indiciu de gândire: ce se întâmplă cu semnalul către celula următoare dacă veziculele nu se mai deschid?',
+        applyStyle: () => {
+          document.getElementById('svg-vesicles').querySelectorAll('circle').forEach(el => {
+            if (el.getAttribute('r') === '7' || el.getAttribute('r') === '7.5') {
+              el.setAttribute('fill', '#f472b6');
+              el.setAttribute('stroke', '#9d174d');
+            }
+          });
+        }
+      },
+      cleft: {
+        t: '3. Fantă sinaptică',
+        d: 'Spațiul îngust care separă membrana presinaptică de cea postsinaptică și pe care neurotransmițătorii îl traversează prin difuzie.',
+        c: '💡 Indiciu de gândire: de ce propagarea peste o sinapsă chimică este ușor mai lentă decât conducerea pe un axon mielinizat?',
+        applyStyle: () => {
+          document.getElementById('svg-cleft').querySelector('rect').setAttribute('fill', '#fef08a');
+          document.getElementById('svg-cleft').querySelector('rect').setAttribute('stroke', '#ca8a04');
+        }
+      },
+      postsyn: {
+        t: '4. Receptori postsinaptici',
+        d: 'Proteine aflate pe membrana postsinaptică care leagă specific neurotransmițătorul și declanșează răspunsul celulei țintă.',
+        c: '💡 Indiciu de gândire: de ce nu răspunde orice celulă la orice neurotransmițător care trece prin apropiere?',
+        applyStyle: () => {
+          document.getElementById('svg-postsyn').querySelector('path').setAttribute('fill', '#bbf7d0');
+          document.getElementById('svg-postsyn').querySelector('path').setAttribute('stroke', '#15803d');
+        }
+      }
+    };
+
+    function resetSynSvgColors() {
+      document.getElementById('svg-presyn').querySelector('path').setAttribute('fill', '#dbeafe');
+      document.getElementById('svg-presyn').querySelector('path').setAttribute('stroke', '#1d4ed8');
+      document.getElementById('svg-vesicles').querySelectorAll('circle').forEach(el => {
+        if (el.getAttribute('r') === '7' || el.getAttribute('r') === '7.5') {
+          el.setAttribute('fill', '#fde68a');
+          el.setAttribute('stroke', '#d97706');
+        }
+      });
+      document.getElementById('svg-cleft').querySelector('rect').setAttribute('fill', '#f8fafc');
+      document.getElementById('svg-cleft').querySelector('rect').setAttribute('stroke', '#94a3b8');
+      document.getElementById('svg-postsyn').querySelector('path').setAttribute('fill', '#fce7f3');
+      document.getElementById('svg-postsyn').querySelector('path').setAttribute('stroke', '#be185d');
+    }
+
+    function selectSynPart(key) {
+      resetSynSvgColors();
+      ['presyn', 'vesicles', 'cleft', 'postsyn'].forEach(k => {
+        document.getElementById('sp-' + k).classList.toggle('active', k === key);
+      });
+      const item = synPartsData[key];
+      item.applyStyle();
+      document.getElementById('syn-title').textContent = item.t;
+      document.getElementById('syn-desc').textContent = item.d;
+      document.getElementById('syn-clue').textContent = item.c;
+    }
+
+    // Exercițiul 1: Asocierea componentelor și rolurilor
+    const ex1Data = [
+      { id: 'pre', name: 'Buton presinaptic', desc: 'Primește impulsul nervos la capătul axonului și pregătește eliberarea mediatorului.', clue: 'Indiciu: este capătul emițător al primului neuron.' },
+      { id: 'med', name: 'Neurotransmițător', desc: 'Substanță chimică eliberată în fantă care poartă mesajul de la o celulă la alta.', clue: 'Indiciu: este „mesagerul chimic” care traversează fanta.' },
+      { id: 'rec', name: 'Receptor postsinaptic', desc: 'Structură de pe membrana celulei următoare care recunoaște selectiv molecula mesager.', clue: 'Indiciu: funcționează ca o „încuietoare” specifică pe membrana țintă.' },
+      { id: 'uni', name: 'Sens unic de transmitere', desc: 'Proprietate datorată faptului că doar o membrană eliberează mediatorul și doar cealaltă are receptorii.', clue: 'Indiciu: de ce nu se întoarce impulsul înapoi spre axonul de plecare?' }
+    ];
+    const ex1Order = [ex1Data[2], ex1Data[0], ex1Data[3], ex1Data[1]];
+    let sel1 = null, lives1 = 3, done1 = new Set();
+
+    function drawEx1() {
+      const dEl = document.getElementById('ex1-desc'), kEl = document.getElementById('ex1-keys');
+      dEl.innerHTML = ''; kEl.innerHTML = '';
+      ex1Data.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'd-btn' + (done1.has(it.id) ? ' ok' : '');
+        b.textContent = it.desc + (done1.has(it.id) ? ' ✓ ' + it.name : '');
+        b.onclick = () => {
+          if (!sel1) { document.getElementById('fb1').textContent = '💡 ' + it.clue; return; }
+          if (sel1 === it.id) { done1.add(it.id); sel1 = null; document.getElementById('fb1').textContent = 'Corect! Ai potrivit componenta cu rolul ei.'; }
+          else { lives1 = Math.max(0, lives1 - 1); document.getElementById('fb1').textContent = 'Nu se potrivește. 💡 ' + it.clue; }
+          drawEx1();
+        };
+        dEl.appendChild(b);
+      });
+      ex1Order.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'k-btn' + (sel1 === it.id ? ' sel' : '') + (done1.has(it.id) ? ' ok' : '');
+        b.textContent = it.name;
+        b.onclick = () => { sel1 = it.id; document.getElementById('fb1').textContent = '💡 ' + it.clue; drawEx1(); };
+        kEl.appendChild(b);
+      });
+      document.getElementById('l1').textContent = '♥'.repeat(lives1) + ' · ' + lives1 + ' vieți';
+      document.getElementById('s1').textContent = done1.size + ' / 4 potriviri';
+    }
+    function resetEx1() { sel1 = null; lives1 = 3; done1.clear(); document.getElementById('fb1').textContent = '💡 Apasă pe o componentă sau pe o descriere pentru un indiciu de gândire.'; drawEx1(); }
+
+    // Exercițiul 2: Tipurile de sinapse
+    const ex2Data = [
+      { id: 'chim', name: 'Sinapsă chimică', desc: 'Transmite semnalul prin eliberarea unui neurotransmițător într-o fantă sinaptică.', clue: 'Indiciu: presupune un mediator chimic și receptori.' },
+      { id: 'elec', name: 'Sinapsă electrică', desc: 'Permite trecerea directă a ionilor între celule prin joncțiuni comunicante, foarte rapid.', clue: 'Indiciu: fanta este foarte îngustă și semnalul trece direct electric/ionic.' },
+      { id: 'axd', name: 'Sinapsă axodendritic / axosomatică', desc: 'Legătura dintre butonul axonal al unui neuron și dendrita sau corpul celular al altui neuron.', clue: 'Indiciu: privește prefixele „axo-” (axon) și „dendrit-” / „somat-” (corp).' },
+      { id: 'nmusc', name: 'Sinapsă neuromusculară (joncțiune)', desc: 'Contactul funcțional dintre terminația unui neuron motor și o fibră musculară.', clue: 'Indiciu: leagă nervul motor de mușchi pentru a declanșa contracția.' }
+    ];
+    const ex2Order = [ex2Data[1], ex2Data[3], ex2Data[0], ex2Data[2]];
+    let sel2 = null, lives2 = 3, done2 = new Set();
+
+    function drawEx2() {
+      const dEl = document.getElementById('ex2-desc'), kEl = document.getElementById('ex2-keys');
+      dEl.innerHTML = ''; kEl.innerHTML = '';
+      ex2Data.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'd-btn' + (done2.has(it.id) ? ' ok' : '');
+        b.textContent = it.desc + (done2.has(it.id) ? ' ✓ ' + it.name : '');
+        b.onclick = () => {
+          if (!sel2) { document.getElementById('fb2').textContent = '💡 ' + it.clue; return; }
+          if (sel2 === it.id) { done2.add(it.id); sel2 = null; document.getElementById('fb2').textContent = 'Corect! Ai asociat tipul de sinapsă cu descrierea sa.'; }
+          else { lives2 = Math.max(0, lives2 - 1); document.getElementById('fb2').textContent = 'Mai verifică tipul de sinapsă. 💡 ' + it.clue; }
+          drawEx2();
+        };
+        dEl.appendChild(b);
+      });
+      ex2Order.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'k-btn' + (sel2 === it.id ? ' sel' : '') + (done2.has(it.id) ? ' ok' : '');
+        b.textContent = it.name;
+        b.onclick = () => { sel2 = it.id; document.getElementById('fb2').textContent = '💡 ' + it.clue; drawEx2(); };
+        kEl.appendChild(b);
+      });
+      document.getElementById('l2').textContent = '♥'.repeat(lives2) + ' · ' + lives2 + ' vieți';
+      document.getElementById('s2').textContent = done2.size + ' / 4 potriviri';
+    }
+    function resetEx2() { sel2 = null; lives2 = 3; done2.clear(); document.getElementById('fb2').textContent = '💡 Apasă pe un tip de sinapsă sau pe o descriere pentru un indiciu de gândire.'; drawEx2(); }
+
+    drawEx1();
+    drawEx2();
+  </script>
+</body>
+</html>

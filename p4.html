@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misiunea 04 · Sistemul nervos vegetativ</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .page { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .hero {
+      background: linear-gradient(120deg, #fff5f8 0%, #ffffff 55%, #eaf5ff 100%);
+      border-radius: 28px; padding: 38px 36px; display: grid; grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px; align-items: center; box-shadow: 0 12px 30px rgba(15, 41, 66, 0.05); margin-bottom: 24px;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #334e68; margin-bottom: 10px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #be185d; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .hero p { color: #52606d; font-size: 0.96rem; margin-bottom: 20px; max-width: 48ch; }
+    .btn-dark { display: inline-block; background: #145da0; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 999px; }
+    .intro-time { margin-top: 12px; font-size: 0.8rem; color: #7b8794; }
+
+    .card-sec { background: #ffffff; border-radius: 26px; padding: 30px 28px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.04); margin-bottom: 24px; }
+    .card-sec h2 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-lead { color: #52606d; font-size: 0.94rem; margin-bottom: 20px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .role-card { background: linear-gradient(180deg, #fff8fb 0%, #ffffff 70%); border: 1px solid #edf2f7; border-radius: 18px; padding: 16px 14px; }
+    .ico-box { width: 28px; height: 28px; border-radius: 8px; background: #fce7f3; color: #be185d; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; margin-bottom: 10px; }
+    .role-card h3 { font-size: 0.95rem; margin-bottom: 6px; }
+    .role-card p { font-size: 0.8rem; color: #627d98; }
+
+    .atlas { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 24px; align-items: start; }
+    .diag-box { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .diag-cap { font-size: 0.76rem; color: #7b8794; margin-top: 8px; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill { padding: 8px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #102a43; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .pill.active { background: #145da0; color: #fff; border-color: #145da0; }
+
+    .pink-panel { background: #fdf2f7; border-radius: 22px; padding: 22px; }
+    .pink-panel h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .pink-panel p { font-size: 0.9rem; color: #334e68; margin-bottom: 14px; }
+    .sub-lbl { font-size: 0.82rem; font-weight: 800; margin-bottom: 8px; color: #102a43; }
+    .chips-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .chip { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; font-weight: 700; color: #102a43; }
+    .example-box { background: #ffffff; border-left: 4px solid #b8336a; border-radius: 12px; padding: 12px 14px; font-size: 0.86rem; }
+    .example-box strong { display: block; color: #b8336a; margin-bottom: 3px; }
+
+    .acts-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .act-card { border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px; background: #f9fcff; display: flex; flex-direction: column; justify-content: space-between; }
+    .act-card a { color: #145da0; font-weight: 800; text-decoration: none; margin-top: 12px; display: inline-block; font-size: 0.9rem; }
+
+    @media (max-width: 860px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero, .atlas, .acts-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .grid-4, .chips-2x2 { grid-template-columns: 1fr; } .hero h1 { font-size: 2.1rem; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> MISIUNEA 04 · SISTEMUL NERVOS VEGETATIV</div>
+        <h1>Sistemul nervos<br />vegetativ</h1>
+        <p>
+          Coordonează involuntar activitatea organelor interne, a glandelor și a musculaturii netede,
+          menținând echilibrul intern prin acțiunea complementară a simpaticului și parasimpaticului.
+        </p>
+        <a class="btn-dark" href="#atlas">Explorează mini-atlasul ↓</a>
+        <div class="intro-time">⏱ Introducere: ~2–3 min · 3 activități scurte cu mini-misiuni</div>
+      </div>
+
+      <div style="text-align:center;">
+        <svg viewBox="0 0 250 175" width="100%" role="img" aria-label="Medalion sistem nervos vegetativ">
+          <defs>
+            <linearGradient id="p4Grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#fce7f3" />
+            </linearGradient>
+          </defs>
+          <path d="M 35 26 Q 125 6 212 34 Q 232 88 194 138 Q 118 160 36 130 Q 12 80 35 26 Z" fill="url(#p4Grad)" />
+          <!-- Inimă stilizată -->
+          <path d="M 125 112 C 98 92, 82 70, 104 62 C 115 58, 122 65, 125 71 C 128 65, 135 58, 146 62 C 168 70, 152 92, 125 112 Z"
+                fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+          <!-- Ramura simpatică (stânga) și parasimpatică (dreapta) -->
+          <path d="M 64 52 C 78 68, 86 78, 98 84" stroke="#d97706" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          <path d="M 186 52 C 172 68, 164 78, 152 84" stroke="#145da0" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          <circle cx="64" cy="52" r="6" fill="#fde68a" stroke="#d97706" stroke-width="1.6" />
+          <circle cx="186" cy="52" r="6" fill="#dbeafe" stroke="#145da0" stroke-width="1.6" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="eyebrow"><span class="dot"></span> REGLAREA VISCERELOR</div>
+      <h2>Ce face sistemul nervos vegetativ?</h2>
+      <p class="sec-lead">Acționează involuntar asupra viscerelor pentru adaptarea la efort sau refacerea în repaus.</p>
+
+      <div class="grid-4">
+        <div class="role-card">
+          <div class="ico-box">S</div>
+          <h3>SNV Simpatic</h3>
+          <p>Pregătește organismul pentru alertă, stres și efort fizic intens.</p>
+        </div>
+        <div class="role-card">
+          <div class="ico-box">P</div>
+          <h3>SNV Parasimpatic</h3>
+          <p>Predomină în repaus, liniște și favorizează digestia și refacerea.</p>
+        </div>
+        <div class="role-card">
+          <div class="ico-box">G</div>
+          <h3>Ganglioni vegetativi</h3>
+          <p>Locul de sinapsă între neuronul preganglionar și cel postganglionar.</p>
+        </div>
+        <div class="role-card">
+          <div class="ico-box">H</div>
+          <h3>Homeostazie</h3>
+          <p>Menține echilibrul parametrilor interni (ritm cardiac, respirație, digestie).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-sec" id="atlas">
+      <div class="eyebrow"><span class="dot"></span> MINI-ATLAS INTERACTIV · DOUĂ COMPONENTE COMPLEMENTARE</div>
+      <h2>Simpaticul și Parasimpaticul</h2>
+      <p class="sec-lead">Comută între cele două componente pentru a vedea originea, ganglionii și efectele principale.</p>
+
+      <div class="atlas">
+        <div class="diag-box">
+          <svg viewBox="0 0 250 255" width="100%" role="img" aria-label="Schemă comparativă SNV Simpatic și Parasimpatic">
+            <rect x="6" y="6" width="238" height="243" rx="18" fill="#ffffff" />
+
+            <!-- Ax SNC -->
+            <rect x="118" y="24" width="12" height="202" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+
+            <!-- Simpatic (toraco-lombar) -->
+            <g id="grp-sym">
+              <rect x="118" y="88" width="12" height="76" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+              <line x1="118" y1="108" x2="88" y2="108" stroke="#d97706" stroke-width="2" />
+              <circle cx="82" cy="108" r="6" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+              <line x1="76" y1="108" x2="46" y2="96" stroke="#d97706" stroke-width="2" />
+              <line x1="118" y1="142" x2="88" y2="142" stroke="#d97706" stroke-width="2" />
+              <circle cx="82" cy="142" r="6" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+              <line x1="76" y1="142" x2="46" y2="154" stroke="#d97706" stroke-width="2" />
+              <text x="58" y="76" font-size="7" font-weight="800" fill="#b45309" text-anchor="middle">SIMPATIC</text>
+              <text x="58" y="85" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">(toraco-lombar)</text>
+            </g>
+
+            <!-- Parasimpatic (cranio-sacral) -->
+            <g id="grp-par" opacity="0.28">
+              <rect x="118" y="34" width="12" height="36" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+              <rect x="118" y="182" width="12" height="34" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+              <line x1="130" y1="52" x2="184" y2="52" stroke="#145da0" stroke-width="2" />
+              <circle cx="190" cy="52" r="5.5" fill="#dbeafe" stroke="#145da0" stroke-width="1.8" />
+              <line x1="130" y1="198" x2="184" y2="198" stroke="#145da0" stroke-width="2" />
+              <circle cx="190" cy="198" r="5.5" fill="#dbeafe" stroke="#145da0" stroke-width="1.8" />
+              <text x="190" y="36" font-size="7" font-weight="800" fill="#145da0" text-anchor="middle">PARASIMPATIC</text>
+              <text x="190" y="45" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">(cranio-sacral)</text>
+            </g>
+          </svg>
+          <div class="diag-cap">Schemă SNV · origine toraco-lombară (simpatic) și cranio-sacrală (parasimpatic)</div>
+        </div>
+
+        <div>
+          <div class="pills">
+            <button type="button" class="pill active" id="btn-sym" onclick="pickSNV('sym')">✦ SNV Simpatic</button>
+            <button type="button" class="pill" id="btn-par" onclick="pickSNV('par')">✛ SNV Parasimpatic</button>
+          </div>
+
+          <div class="pink-panel">
+            <h3 id="t-panel">SNV Simpatic</h3>
+            <p id="d-panel">Are centrii în regiunea toraco-lombară a măduvei spinării și ganglionii situați aproape de coloana vertebrală (lanțurile ganglionare paravertebrale).</p>
+
+            <div class="sub-lbl">Caracteristici principale:</div>
+            <div class="chips-2x2">
+              <div class="chip" id="c1">Origine toraco-lombară</div>
+              <div class="chip" id="c2">Fibră preganglionară scurtă</div>
+              <div class="chip" id="c3">Fibră postganglionară lungă</div>
+              <div class="chip" id="c4">Mobilizare în stres / efort</div>
+            </div>
+
+            <div class="example-box">
+              <strong>Exemplu completat</strong>
+              <span id="e-panel">În timpul alergării, simpaticul crește frecvența cardiacă, dilată bronhiile și pupila și inhibă digestia.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="eyebrow"><span class="dot"></span> ACUM E RÂNDUL TĂU</div>
+      <h2>Alege o activitate</h2>
+      <p class="sec-lead">Parcurge cele trei activități ale Misiunii 04.</p>
+
+      <div class="acts-3">
+        <div class="act-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">01 / 03 </div>
+            <h3 style="margin-bottom:6px;">Efecte pe organe</h3>
+            <p style="font-size:0.86rem;color:#627d98;">Explorează efectele simpaticului și parasimpaticului pe viscere și rezolvă asocierile.</p>
+          </div>
+          <a href="p4-act1.html">Deschide →</a>
+        </div>
+
+        <div class="act-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">02 / 03 </div>
+            <h3 style="margin-bottom:6px;">Căile vegetative</h3>
+            <p style="font-size:0.86rem;color:#627d98;">Neuronii preganglionar și postganglionar, ganglionul vegetativ și ordinea impulsurilor.</p>
+          </div>
+          <a href="p4-act2.html">Explorează →</a>
+        </div>
+
+        <div class="act-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">03 / 03 </div>
+            <h3 style="margin-bottom:6px;">Situații reale: Simpatic vs. Parasimpatic</h3>
+            <p style="font-size:0.86rem;color:#627d98;">Identifică ce ramură vegetativă domină în diverse situații ale organismului.</p>
+          </div>
+          <a href="p4-act3.html">Rezolvă →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function pickSNV(mode) {
+      const sym = mode === 'sym';
+      document.getElementById('btn-sym').classList.toggle('active', sym);
+      document.getElementById('btn-par').classList.toggle('active', !sym);
+      document.getElementById('grp-sym').setAttribute('opacity', sym ? '1' : '0.28');
+      document.getElementById('grp-par').setAttribute('opacity', sym ? '0.28' : '1');
+      if (sym) {
+        document.getElementById('t-panel').textContent = 'SNV Simpatic';
+        document.getElementById('d-panel').textContent = 'Are centrii în regiunea toraco-lombară a măduvei spinării și ganglionii situați aproape de coloana vertebrală (lanțurile ganglionare paravertebrale).';
+        document.getElementById('c1').textContent = 'Origine toraco-lombară';
+        document.getElementById('c2').textContent = 'Fibră preganglionară scurtă';
+        document.getElementById('c3').textContent = 'Fibră postganglionară lungă';
+        document.getElementById('c4').textContent = 'Mobilizare în stres / efort';
+        document.getElementById('e-panel').textContent = 'În timpul alergării, simpaticul crește frecvența cardiacă, dilată bronhiile și pupila și inhibă digestia.';
+      } else {
+        document.getElementById('t-panel').textContent = 'SNV Parasimpatic';
+        document.getElementById('d-panel').textContent = 'Are centrii în trunchiul cerebral (ex. nervul vag X) și în măduva sacrală, iar ganglionii sunt situați aproape sau chiar în peretele organelor inervate.';
+        document.getElementById('c1').textContent = 'Origine cranio-sacrală';
+        document.getElementById('c2').textContent = 'Fibră preganglionară lungă';
+        document.getElementById('c3').textContent = 'Fibră postganglionară scurtă';
+        document.getElementById('c4').textContent = 'Repaus și digestie';
+        document.getElementById('e-panel').textContent = 'După masă, parasimpaticul stimulează peristaltismul și secrețiile digestive și încetinește ritmul cardiac.';
+      }
+    }
+  </script>
+</body>
+</html>

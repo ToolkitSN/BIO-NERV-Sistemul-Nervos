@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Componentele neuronului · Misiunea 01</title>
+  <style>
+    .bn-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 249, 253, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .bn-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bn-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0b2540;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .bn-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .bn-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .bn-link {
+      text-decoration: none;
+      color: #334e68;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bn-link:hover {
+      background: #eef7ff;
+      color: #0b2540;
+    }
+    .bn-link.is-active {
+      background: #fce7f3;
+      color: #b8336a;
+      font-weight: 700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 20px 60px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+    .panel { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); }
+    .status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; margin-bottom: 16px; font-weight: 800; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
+    .diag { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .case-list { display: flex; flex-direction: column; gap: 8px; background: #f8fafc; padding: 14px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 14px; }
+    .case-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.84rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .piece-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: left; color: #0f2942; }
+    .piece-btn.sel { border-color: #145da0; background: #145da0; color: #fff; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+    @media (max-width: 840px) { .grid, .pieces { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="bn-nav-wrap">
+    <nav class="bn-nav" aria-label="Navigare principală">
+      <a class="bn-brand" href="index.html">
+        <span class="bn-badge">B</span>
+        <span>BIO-NERV</span>
+      </a>
+      <div class="bn-links">
+        <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+        <a class="bn-link is-active" data-nav="p1" href="p1.html">Neuron</a>
+        <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+        <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+        <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+        <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+        <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+      </div>
+    </nav>
+  </header>
+  <script>
+    (function () {
+      const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+      let key = "p1";
+      if (file === "index.html") key = "index";
+      else if (file.startsWith("p2")) key = "p2";
+      else if (file.startsWith("p3")) key = "p3";
+      else if (file.startsWith("p4")) key = "p4";
+      else if (file.startsWith("ghid")) key = "ghid";
+      else if (file.startsWith("surse")) key = "surse";
+      document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+        a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+      });
+    })();
+  </script>
+
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL NEURONULUI</div>
+    <h1>Componentele neuronului: analiză și deducție</h1>
+    <p class="sub">Privește schema completă a neuronului și asociază fiecare componentă cu situația funcțională sau structurală potrivită.</p>
+    <div class="tabs">
+      <a class="tab active" href="p1-act1.html">01 Componentele neuronului</a>
+      <a class="tab" href="p1-act2.html">02 Tipurile de neuroni</a>
+      <a class="tab" href="p1-act3.html">03 Sinapsele</a>
+    </div>
+
+    <section class="panel">
+      <div class="status">
+        <span id="lives">♥♥♥ · 3 vieți</span>
+        <span id="score">0 / 6 deducții</span>
+        <label style="font-weight:700;font-size:0.86rem;"><input type="checkbox" id="unlim" /> Exersare fără limită</label>
+      </div>
+
+      <div class="grid">
+        <div class="diag">
+          <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="Schema neuronului cu 6 repere">
+            <rect x="4" y="4" width="312" height="182" rx="14" fill="#ffffff" />
+            <path d="M 68 86 L 42 58 L 24 58 M 42 58 L 32 40 M 62 98 L 28 92 L 16 102 M 66 112 L 36 132 L 20 132 M 36 132 L 30 150" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 64 82 Q 84 58 108 76 Q 120 96 106 118 Q 82 132 64 110 Z" fill="#fde68a" stroke="#d97706" stroke-width="2.2" />
+            <circle cx="88" cy="96" r="13" fill="#f9a8d4" stroke="#be185d" stroke-width="1.8" />
+            <line x1="112" y1="96" x2="246" y2="96" stroke="#145da0" stroke-width="3.6" stroke-linecap="round" />
+            <rect x="126" y="85" width="32" height="22" rx="9" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+            <rect x="166" y="85" width="32" height="22" rx="9" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+            <rect x="206" y="85" width="32" height="22" rx="9" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+            <path d="M 246 96 L 274 68 L 292 68 M 246 96 L 282 96 L 296 96 M 246 96 L 274 126 L 292 126" fill="none" stroke="#145da0" stroke-width="2.4" stroke-linecap="round" />
+
+            <circle cx="34" cy="52" r="9" fill="#fff" stroke="#d97706" stroke-width="1.8" /><text x="34" y="55.5" font-size="8.5" font-weight="800" text-anchor="middle">1</text>
+            <circle cx="88" cy="64" r="9" fill="#fff" stroke="#d97706" stroke-width="1.8" /><text x="88" y="67.5" font-size="8.5" font-weight="800" text-anchor="middle">2</text>
+            <circle cx="88" cy="96" r="9" fill="#be185d" /><text x="88" y="99.5" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+            <circle cx="162" cy="126" r="9" fill="#fff" stroke="#145da0" stroke-width="1.8" /><text x="162" y="129.5" font-size="8.5" font-weight="800" text-anchor="middle">4</text>
+            <circle cx="182" cy="72" r="9" fill="#fff" stroke="#0284c7" stroke-width="1.8" /><text x="182" y="75.5" font-size="8.5" font-weight="800" text-anchor="middle">5</text>
+            <circle cx="284" cy="60" r="9" fill="#fff" stroke="#145da0" stroke-width="1.8" /><text x="284" y="63.5" font-size="8.5" font-weight="800" text-anchor="middle">6</text>
+          </svg>
+          <p style="font-size:0.78rem;color:#52606d;margin-top:8px;">
+            Reperele 1–6 marchează: intrarea semnalului, centrul metabolic, materialul genetic, firul de conducere, izolația segmentată și capătul de transfer.
+          </p>
+        </div>
+
+        <div>
+          <div class="case-list" id="cases"></div>
+          <h3 style="margin-bottom:8px;font-size:0.98rem;">Componentele neuronului</h3>
+          <div class="pieces" id="pieces"></div>
+        </div>
+      </div>
+
+      <div class="fb" id="fb">Selectează o componentă, apoi apasă situația de analiză potrivită.</div>
+      <button type="button" class="btn" onclick="hintA1()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetA1()">Reîncepe</button>
+    </section>
+  </main>
+
+  <script>
+    const dataA1 = [
+      { id: 1, name: 'Dendritele', desc: 'Măresc mult suprafața de recepție pentru semnalele venite dinspre alte celule.', hint: 'Gândește-te unde intră informația în neuron și ce structură se ramifică cel mai mult la intrare.' },
+      { id: 2, name: 'Corpul celular', desc: 'Susține metabolic întreaga celulă și conține majoritatea organitelor.', hint: 'Fără această zonă centrală, prelungirile lungi nu ar putea fi întreținute pe termen lung.' },
+      { id: 3, name: 'Nucleul', desc: 'Coordonează sinteza proteică necesară menținerii structurii și funcției neuronale.', hint: 'Ce structură internă dictează ce proteine produce celula?' },
+      { id: 4, name: 'Axonul', desc: 'Conduce impulsul nervos pe distanță, de la zona de plecare spre capătul terminal.', hint: 'Este prelungirea unică, mai lungă, destinată transportului semnalului.' },
+      { id: 5, name: 'Teaca de mielină', desc: 'Întreruptă din loc în loc, permite conducerea saltatorie mai rapidă a impulsului.', hint: 'Ce înveliș izolator determină saltul impulsului de la un nod la altul?' },
+      { id: 6, name: 'Butonii terminali', desc: 'Eliberează mediatorii chimici la contactul cu celula următoare.', hint: 'Unde se pregătește trecerea semnalului dincolo de neuron?' }
+    ];
+    const ordA1 = [dataA1[4], dataA1[2], dataA1[5], dataA1[0], dataA1[3], dataA1[1]];
+    let sel = null, lives = 3, done = new Set();
+
+    function drawA1() {
+      const cBox = document.getElementById('cases'), pBox = document.getElementById('pieces');
+      cBox.innerHTML = ''; pBox.innerHTML = '';
+      dataA1.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'case-btn' + (done.has(it.id) ? ' ok' : '');
+        b.textContent = it.desc + (done.has(it.id) ? ' → ' + it.name : '');
+        b.onclick = () => {
+          if (!sel) { document.getElementById('fb').textContent = 'Alege mai întâi o componentă din listă.'; return; }
+          if (sel === it.id) { done.add(it.id); sel = null; document.getElementById('fb').textContent = 'Corect! Ai legat funcția de structura potrivită.'; }
+          else { if (!document.getElementById('unlim').checked) lives--; document.getElementById('fb').textContent = 'Nu se potrivește. Apasă „Indiciu de gândire” pentru o întrebare-cheie.'; }
+          drawA1();
+        };
+        cBox.appendChild(b);
+      });
+      ordA1.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'piece-btn' + (sel === it.id ? ' sel' : '') + (done.has(it.id) ? ' ok' : '');
+        b.textContent = it.name;
+        b.onclick = () => { sel = it.id; document.getElementById('fb').textContent = 'Componentă selectată: ' + it.name + '.'; drawA1(); };
+        pBox.appendChild(b);
+      });
+      const u = document.getElementById('unlim').checked;
+      document.getElementById('lives').textContent = u ? '∞ Exersare fără limită' : ('♥'.repeat(Math.max(0, lives)) + ' · ' + lives + ' vieți');
+      document.getElementById('score').textContent = done.size + ' / 6 deducții';
+    }
+    function hintA1() {
+      const next = dataA1.find(x => !done.has(x.id));
+      document.getElementById('fb').textContent = '💡 ' + (next ? next.hint : 'Ai rezolvat toate deducțiile!');
+    }
+    function resetA1() { sel = null; lives = 3; done.clear(); drawA1(); }
+    document.getElementById('unlim').onchange = drawA1;
+    drawA1();
+  </script>
+</body>
+</html>

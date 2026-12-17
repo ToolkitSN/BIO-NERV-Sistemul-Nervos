@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Efecte pe organe · Misiunea 04</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .general-desc { background: #eef7ff; border-left: 4px solid #145da0; border-radius: 14px; padding: 12px 15px; font-size: 0.89rem; color: #334e68; margin-bottom: 16px; }
+    .card-lead { font-size: 0.88rem; color: #52606d; margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
+    .diag { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .diag svg { max-width: 100%; height: auto; }
+    .org-node { cursor: pointer; }
+
+    .org-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .o-pill { padding: 7px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: #0f2942; }
+    .o-pill.active { background: #145da0; color: #fff; border-color: #145da0; }
+
+    .info-box { background: #fdf2f7; border-left: 4px solid #b8336a; border-radius: 16px; padding: 16px 18px; }
+    .info-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .info-box p { font-size: 0.89rem; color: #334e68; margin-bottom: 6px; }
+
+    .mode-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .m-btn { padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: #0f2942; }
+    .m-btn.active { background: #145da0; color: #fff; border-color: #145da0; }
+
+    .q-row { background: #f0f8ff; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .q-title { font-weight: 800; font-size: 0.9rem; margin-bottom: 8px; color: #0f2942; }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-btn { padding: 9px 11px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.82rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .opt-btn.picked { border-color: #145da0; background: #e0f2fe; }
+    .opt-btn.ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+    .opt-btn.err { border-color: #dc2626 !important; background: #fee2e2 !important; color: #7f1d1d !important; }
+    .exp-line { margin-top: 9px; padding: 8px 11px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 0.82rem; font-weight: 600; color: #065f46; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .grid-2, .opt-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p4.html">← Misiunea 04</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNV</div>
+    <h1>Efectele SNV pe organe interne</h1>
+    <p class="sub">Explorează 6 organe desenate după forma lor anatomică și rezolvă exercițiul cu 4 variante pe fiecare ramură vegetativă.</p>
+    <div class="tabs">
+      <a class="tab active" href="p4-act1.html">01 Efecte pe organe</a>
+      <a class="tab" href="p4-act2.html">02 Căile vegetative</a>
+      <a class="tab" href="p4-act3.html">03 Situații reale</a>
+    </div>
+
+    <section class="card">
+      <div class="general-desc">
+        <strong>Dubla inervație vegetativă:</strong> simpaticul și parasimpaticul acționează adesea opus asupra acelorași organe pentru a adapta rapid organismul la efort sau repaus.
+      </div>
+      <h2>Schemă interactivă cu forma organelor</h2>
+      <p class="card-lead">Apasă pe un organ din imagine sau pe etichetele alăturate.</p>
+
+      <div class="grid-2">
+        <div class="diag">
+          <svg viewBox="0 0 280 265" width="100%" role="img" aria-label="Schemă cu forma organelor: pupilă, glande salivare, inimă, plămâni, stomac, vezică urinară">
+            <rect x="6" y="6" width="268" height="253" rx="16" fill="#ffffff" />
+
+            <!-- 1. Pupilă -->
+            <g id="node-pupila" class="org-node" onclick="pickOrg('pupila')">
+              <circle cx="80" cy="40" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <circle cx="80" cy="40" r="7" fill="#0f2942" />
+              <text x="80" y="68" font-size="6.8" font-weight="800" fill="#78350f" text-anchor="middle">Pupilă</text>
+            </g>
+
+            <!-- 2. Glande salivare -->
+            <g id="node-saliva" class="org-node" onclick="pickOrg('saliva')">
+              <circle cx="192" cy="34" r="10" fill="#fce7f3" stroke="#be185d" stroke-width="1.8" />
+              <circle cx="204" cy="42" r="9" fill="#fce7f3" stroke="#be185d" stroke-width="1.8" />
+              <circle cx="190" cy="48" r="8.5" fill="#fce7f3" stroke="#be185d" stroke-width="1.8" />
+              <text x="196" y="68" font-size="6.8" font-weight="800" fill="#9d174d" text-anchor="middle">Glande salivare</text>
+            </g>
+
+            <!-- 3. Inimă -->
+            <g id="node-inima" class="org-node" onclick="pickOrg('inima')">
+              <path d="M 82 126 C 58 108, 46 90, 64 82 C 73 78, 79 84, 82 89 C 85 84, 91 78, 100 82 C 118 90, 106 108, 82 126 Z"
+                    fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+              <text x="82" y="138" font-size="6.8" font-weight="800" fill="#831843" text-anchor="middle">Inimă</text>
+            </g>
+
+            <!-- 4. Plămâni -->
+            <g id="node-plamani" class="org-node" onclick="pickOrg('plamani')">
+              <path d="M 186 80 C 170 80, 164 98, 166 116 C 174 120, 184 118, 188 112 Z"
+                    fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+              <path d="M 196 80 C 212 80, 218 98, 216 116 C 208 120, 198 118, 194 112 Z"
+                    fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+              <text x="191" y="132" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">Plămâni</text>
+            </g>
+
+            <!-- 5. Stomac -->
+            <g id="node-stomac" class="org-node" onclick="pickOrg('stomac')">
+              <path d="M 68 158 C 94 152, 114 166, 108 188 C 102 204, 72 204, 62 186 C 58 176, 62 162, 68 158 Z"
+                    fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+              <text x="84" y="216" font-size="6.8" font-weight="800" fill="#14532d" text-anchor="middle">Stomac</text>
+            </g>
+
+            <!-- 6. Vezică urinară -->
+            <g id="node-vezica" class="org-node" onclick="pickOrg('vezica')">
+              <path d="M 192 158 C 210 158, 218 176, 206 194 C 198 204, 184 204, 176 194 C 164 176, 172 158, 192 158 Z"
+                    fill="#ede9fe" stroke="#6d28d9" stroke-width="2" />
+              <text x="192" y="216" font-size="6.8" font-weight="800" fill="#4c1d95" text-anchor="middle">Vezică urinară</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="org-pills">
+            <button type="button" class="o-pill active" id="pill-pupila" onclick="pickOrg('pupila')">Pupilă</button>
+            <button type="button" class="o-pill" id="pill-saliva" onclick="pickOrg('saliva')">Glande salivare</button>
+            <button type="button" class="o-pill" id="pill-inima" onclick="pickOrg('inima')">Inimă</button>
+            <button type="button" class="o-pill" id="pill-plamani" onclick="pickOrg('plamani')">Plămâni</button>
+            <button type="button" class="o-pill" id="pill-stomac" onclick="pickOrg('stomac')">Stomac</button>
+            <button type="button" class="o-pill" id="pill-vezica" onclick="pickOrg('vezica')">Vezică urinară</button>
+          </div>
+          <div class="info-box">
+            <h3 id="org-title">Pupila</h3>
+            <p id="org-sym"><strong>Simpatic:</strong> midriază (dilatarea pupilei).</p>
+            <p id="org-par"><strong>Parasimpatic:</strong> mioză (constricția pupilei).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Exercițiu · Alege efectul corect pe ramură (4 variante)</h2>
+      <p class="card-lead">Selectează <strong>Ramura Simpatică</strong> sau <strong>Ramura Parasimpatică</strong>, alege varianta corectă pentru fiecare organ și apasă „Verifică”.</p>
+
+      <div class="mode-bar">
+        <button type="button" class="m-btn active" id="mode-sym" onclick="switchBranch('sym')">Ramura Simpatică</button>
+        <button type="button" class="m-btn" id="mode-par" onclick="switchBranch('par')">Ramura Parasimpatică</button>
+      </div>
+
+      <div id="quizRows"></div>
+
+      <div class="fb" id="fbQuiz">Alege câte o variantă din cele 4 pentru fiecare organ, apoi apasă „Verifică”.</div>
+      <button type="button" class="btn" onclick="checkQuiz()">Verifică</button>
+      <button type="button" class="btn" onclick="hintQuiz()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetQuiz()">Reîncepe ramura</button>
+    </section>
+  </main>
+
+  <script>
+    const orgs = {
+      pupila: { t: 'Pupila', s: 'midriază (dilatarea pupilei).', p: 'mioză (constricția pupilei).' },
+      saliva: { t: 'Glandele salivare', s: 'secreție salivară mai vâscoasă, redusă cantitativ.', p: 'secreție salivară abundentă, apoasă.' },
+      inima: { t: 'Inima', s: 'crește frecvența și forța de contracție cardiacă.', p: 'scade frecvența cardiacă (bradicardie moderată).' },
+      plamani: { t: 'Plămânii (bronhiile)', s: 'bronhodilatație (lărgirea căilor aeriene).', p: 'bronhoconstricție (îngustarea moderată a bronhiilor).' },
+      stomac: { t: 'Stomacul', s: 'scade motilitatea și secreția gastrică.', p: 'stimulează motilitatea și secreția gastrică.' },
+      vezica: { t: 'Vezica urinară', s: 'relaxează peretele vezical și contractă sfincterul intern.', p: 'contractă peretele vezical și relaxează sfincterul intern.' }
+    };
+
+    function pickOrg(k) {
+      Object.keys(orgs).forEach(id => {
+        const shape = document.getElementById('node-' + id).querySelector('circle, path');
+        shape.setAttribute('stroke-width', id === k ? '3' : '2');
+        document.getElementById('pill-' + id).classList.toggle('active', id === k);
+      });
+      document.getElementById('org-title').textContent = orgs[k].t;
+      document.getElementById('org-sym').innerHTML = '<strong>Simpatic:</strong> ' + orgs[k].s;
+      document.getElementById('org-par').innerHTML = '<strong>Parasimpatic:</strong> ' + orgs[k].p;
+    }
+
+    const bankByBranch = {
+      sym: [
+        {
+          id: 's_pup', organ: 'Pupila',
+          options: [
+            'Constricția pupilei (mioză)',
+            'Dilatarea pupilei (midriază)',
+            'Oprirea reflexului fotomotor',
+            'Închiderea pleoapelor în repaus'
+          ],
+          correctIdx: 1,
+          why: 'Simpaticul contractă fibrele radiare ale irisului și produce midriază, lăsând să intre mai multă lumină în alertă.',
+          hint: 'În condiții de alertă, pupila se mărește pentru a capta mai multă lumină.'
+        },
+        {
+          id: 's_ini', organ: 'Inima',
+          options: [
+            'Scăderea frecvenței cardiace',
+            'Oprirea automatismului nodal',
+            'Creșterea ritmului și forței de contracție',
+            'Scăderea debitului cardiac în efort'
+          ],
+          correctIdx: 2,
+          why: 'Simpaticul crește frecvența și forța contracțiilor cardiace pentru a trimite mai mult sânge oxigenat spre mușchi.',
+          hint: 'În efort sau emoții, inima pompează mai rapid și mai puternic.'
+        },
+        {
+          id: 's_pla', organ: 'Plămânii (bronhiile)',
+          options: [
+            'Bronhodilatație (lărgirea bronhiilor)',
+            'Bronhoconstricție accentuată',
+            'Creșterea secreției de mucus dens',
+            'Reducerea ventilației pulmonare'
+          ],
+          correctIdx: 0,
+          why: 'Simpaticul relaxează musculatura netedă bronșică (bronhodilatație), ușurând trecerea aerului în efort.',
+          hint: 'În efort fizic ai nevoie de căi aeriene mai largi pentru un aport crescut de oxigen.'
+        },
+        {
+          id: 's_sto', organ: 'Stomacul',
+          options: [
+            'Stimularea puternică a peristaltismului',
+            'Creșterea secreției de acid clorhidric',
+            'Accelerarea golirii gastrice',
+            'Inhibarea motilității și secrețiilor digestive'
+          ],
+          correctIdx: 3,
+          why: 'Simpaticul reduce motilitatea și secrețiile digestive, redirecționând fluxul sanguin către mușchii scheletici.',
+          hint: 'În situații de urgență sau efort, procesele digestive sunt încetinite.'
+        }
+      ],
+      par: [
+        {
+          id: 'p_sal', organ: 'Glandele salivare',
+          options: [
+            'Oprirea completă a salivației',
+            'Secreție salivară vâscoasă și redusă',
+            'Secreție salivară abundentă și apoasă',
+            'Vasoconstricție glandulară severă'
+          ],
+          correctIdx: 2,
+          why: 'Parasimpaticul stimulează secreția unei salive bogate în apă și enzime, pregătind digestia bucală.',
+          hint: 'Înainte și în timpul mesei, parasimpaticul favorizează producerea salivei fluide.'
+        },
+        {
+          id: 'p_ini', organ: 'Inima',
+          options: [
+            'Scăderea frecvenței cardiace (bradicardie moderată)',
+            'Creșterea bruscă a tensiunii arteriale',
+            'Accelerarea bătăilor inimii la efort',
+            'Creșterea excitabilității miocardice'
+          ],
+          correctIdx: 0,
+          why: 'Parasimpaticul (prin nervul vag) temperează ritmul cardiac în repaus, economisind energia miocardului.',
+          hint: 'În liniște și somn, inima bate mai rar datorită tonusului vagal.'
+        },
+        {
+          id: 'p_sto', organ: 'Stomacul',
+          options: [
+            'Inhibarea mișcărilor peretelui gastric',
+            'Contractarea sfincterelor digestive',
+            'Scăderea fluxului sanguin digestiv',
+            'Stimularea motilității și a secreției gastrice'
+          ],
+          correctIdx: 3,
+          why: 'Parasimpaticul intensifică contracțiile peristaltice și secreția sucului gastric pentru digestia alimentelor.',
+          hint: 'Parasimpaticul este ramura asociată cu „odihnă și digestie”.'
+        },
+        {
+          id: 'p_vez', organ: 'Vezica urinară',
+          options: [
+            'Relaxarea peretelui vezical și retenție',
+            'Contractarea peretelui vezical și relaxarea sfincterului intern',
+            'Contractarea puternică a sfincterului intern',
+            'Inhibarea reflexului de micțiune'
+          ],
+          correctIdx: 1,
+          why: 'Parasimpaticul contractă mușchiul detrusor al vezicii și relaxează sfincterul vezical intern, favorizând micțiunea.',
+          hint: 'Parasimpaticul favorizează evacuarea vezicii urinare.'
+        }
+      ]
+    };
+
+    let branch = 'sym';
+    let picks = { sym: {}, par: {} };
+    let checked = { sym: false, par: false };
+
+    function switchBranch(b) {
+      branch = b;
+      document.getElementById('mode-sym').classList.toggle('active', b === 'sym');
+      document.getElementById('mode-par').classList.toggle('active', b === 'par');
+      const fb = document.getElementById('fbQuiz');
+      fb.classList.remove('revealed');
+      fb.textContent = 'Alege câte o variantă din cele 4 pentru fiecare organ, apoi apasă „Verifică”.';
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quizRows');
+      box.innerHTML = '';
+      const list = bankByBranch[branch];
+      const curPicks = picks[branch];
+      const isChecked = checked[branch];
+
+      list.forEach(q => {
+        const row = document.createElement('div');
+        row.className = 'q-row';
+
+        const title = document.createElement('div');
+        title.className = 'q-title';
+        title.textContent = q.organ;
+        row.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'opt-grid';
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'opt-btn';
+          if (curPicks[q.id] === idx) cls += ' picked';
+          if (isChecked && curPicks[q.id] === idx) {
+            cls += (idx === q.correctIdx) ? ' ok' : ' err';
+          }
+          btn.className = cls;
+          btn.textContent = optText;
+          btn.onclick = () => {
+            checked[branch] = false;
+            curPicks[q.id] = idx;
+            renderQuiz();
+          };
+          grid.appendChild(btn);
+        });
+
+        row.appendChild(grid);
+
+        if (isChecked && curPicks[q.id] === q.correctIdx) {
+          const exp = document.createElement('div');
+          exp.className = 'exp-line';
+          exp.textContent = '✓ Corect: ' + q.why;
+          row.appendChild(exp);
+        }
+
+        box.appendChild(row);
+      });
+    }
+
+    function checkQuiz() {
+      const list = bankByBranch[branch];
+      const curPicks = picks[branch];
+      if (Object.keys(curPicks).length < list.length) {
+        const fb = document.getElementById('fbQuiz');
+        fb.classList.remove('revealed');
+        fb.textContent = 'Alege o variantă pentru toate cele 4 organe înainte de verificare.';
+        return;
+      }
+      checked[branch] = true;
+      const okCount = list.filter(q => curPicks[q.id] === q.correctIdx).length;
+      const fb = document.getElementById('fbQuiz');
+      if (okCount === list.length) {
+        fb.classList.add('revealed');
+        fb.textContent = `✓ Excelent! Ai răspuns corect la toate cele ${list.length} organe pe ramura ${branch === 'sym' ? 'simpatică' : 'parasimpatică'}.`;
+      } else {
+        fb.classList.remove('revealed');
+        fb.textContent = `Ai potrivit corect ${okCount} din ${list.length}. Modifică variantele greșite sau apasă „💡 Indiciu de gândire”.`;
+      }
+      renderQuiz();
+    }
+
+    function hintQuiz() {
+      const list = bankByBranch[branch];
+      const curPicks = picks[branch];
+      const next = list.find(q => curPicks[q.id] !== q.correctIdx) || list[0];
+      const fb = document.getElementById('fbQuiz');
+      fb.classList.remove('revealed');
+      fb.textContent = `💡 Indiciu de gândire (${next.organ}): ${next.hint}`;
+    }
+
+    function resetQuiz() {
+      picks[branch] = {};
+      checked[branch] = false;
+      const fb = document.getElementById('fbQuiz');
+      fb.classList.remove('revealed');
+      fb.textContent = 'Alege câte o variantă din cele 4 pentru fiecare organ, apoi apasă „Verifică”.';
+      renderQuiz();
+    }
+
+    pickOrg('pupila');
+    renderQuiz();
+  </script>
+</body>
+</html>

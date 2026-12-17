@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 Actul reflex · Misiunea 02</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .card { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); margin-bottom: 22px; }
+    .card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .card-lead { font-size: 0.88rem; color: #52606d; margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 22px; align-items: start; }
+    .diag { background: #eef7ff; border-radius: 20px; padding: 14px; text-align: center; }
+    .diag svg { max-width: 100%; height: auto; }
+    .comp-node { cursor: pointer; transition: opacity 0.2s; }
+    .comp-node:hover { opacity: 0.88; }
+
+    .comp-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .c-pill { padding: 8px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: #0f2942; }
+    .c-pill.active { background: #145da0; color: #fff; border-color: #145da0; }
+
+    .desc-panel { background: #fdf2f7; border-left: 4px solid #b8336a; border-radius: 16px; padding: 16px 18px; }
+    .desc-panel h3 { font-size: 1.18rem; margin-bottom: 6px; }
+    .desc-panel p { font-size: 0.9rem; color: #334e68; }
+
+    /* Mini-misiune: ordonarea etapelor actului reflex */
+    .seq-slots { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; margin-bottom: 14px; }
+    .slot { padding: 10px 12px; border-radius: 12px; border: 1.5px dashed #94a3b8; background: #ffffff; font-size: 0.86rem; font-weight: 700; color: #475569; }
+    .slot.filled { border-style: solid; border-color: #145da0; color: #0f2942; }
+    .slot.ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .slot.err { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    .step-bank { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .step-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.84rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .step-btn:disabled { opacity: 0.45; cursor: default; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .grid-2, .step-bank { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p2.html">← Misiunea 02</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNC</div>
+    <h1>Actul reflex și arcul reflex</h1>
+    <p class="sub">Actul reflex este răspunsul rapid și involuntar al organismului la un stimul, realizat prin parcurgerea arcului reflex.</p>
+    <div class="tabs">
+      <a class="tab" href="p2-act1.html">01 Măduva spinării</a>
+      <a class="tab" href="p2-act2.html">02 Encefalul</a>
+      <a class="tab active" href="p2-act3.html">03 Actul reflex</a>
+    </div>
+
+    <!-- Schema arcului reflex: la apăsarea unei componente apare descrierea ei -->
+    <section class="card">
+      <h2>Schema arcului reflex</h2>
+      <p class="card-lead">Apasă pe oricare componentă din schemă sau pe butoanele de mai jos pentru a vedea descrierea ei.</p>
+
+      <div class="grid-2">
+        <div class="diag">
+          <svg viewBox="0 0 320 215" width="100%" role="img" aria-label="Schema arcului reflex cu 5 componente clicabile">
+            <defs>
+              <marker id="arrRef" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#145da0" />
+              </marker>
+            </defs>
+            <rect x="6" y="6" width="308" height="203" rx="16" fill="#ffffff" />
+
+            <!-- Săgeți de legătură între componente -->
+            <line x1="78" y1="66" x2="122" y2="66" stroke="#145da0" stroke-width="2" marker-end="url(#arrRef)" />
+            <line x1="196" y1="66" x2="236" y2="66" stroke="#145da0" stroke-width="2" marker-end="url(#arrRef)" />
+            <line x1="270" y1="92" x2="270" y2="132" stroke="#145da0" stroke-width="2" marker-end="url(#arrRef)" />
+            <line x1="236" y1="158" x2="196" y2="158" stroke="#145da0" stroke-width="2" marker-end="url(#arrRef)" />
+
+            <!-- 1. Receptor -->
+            <g id="node-receptor" class="comp-node" onclick="pickReflexComp('receptor')">
+              <rect x="16" y="42" width="62" height="48" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="2" />
+              <text x="47" y="63" font-size="8" font-weight="800" fill="#92400e" text-anchor="middle">1. Receptor</text>
+              <text x="47" y="75" font-size="6.8" font-weight="700" fill="#b45309" text-anchor="middle">Preia stimulul</text>
+            </g>
+
+            <!-- 2. Cale aferentă -->
+            <g id="node-aferenta" class="comp-node" onclick="pickReflexComp('aferenta')">
+              <rect x="124" y="42" width="72" height="48" rx="12" fill="#dbeafe" stroke="#145da0" stroke-width="2" />
+              <text x="160" y="63" font-size="7.8" font-weight="800" fill="#145da0" text-anchor="middle">2. Cale aferentă</text>
+              <text x="160" y="75" font-size="6.8" font-weight="700" fill="#0369a1" text-anchor="middle">Spre centru</text>
+            </g>
+
+            <!-- 3. Centru nervos -->
+            <g id="node-centru" class="comp-node" onclick="pickReflexComp('centru')">
+              <rect x="238" y="42" width="66" height="48" rx="12" fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+              <text x="271" y="63" font-size="7.8" font-weight="800" fill="#9d174d" text-anchor="middle">3. Centru nervos</text>
+              <text x="271" y="75" font-size="6.8" font-weight="700" fill="#be185d" text-anchor="middle">Prelucrare</text>
+            </g>
+
+            <!-- 4. Cale eferentă -->
+            <g id="node-eferenta" class="comp-node" onclick="pickReflexComp('eferenta')">
+              <rect x="238" y="134" width="66" height="48" rx="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="2" />
+              <text x="271" y="155" font-size="7.8" font-weight="800" fill="#3730a3" text-anchor="middle">4. Cale eferentă</text>
+              <text x="271" y="167" font-size="6.8" font-weight="700" fill="#4338ca" text-anchor="middle">Spre efector</text>
+            </g>
+
+            <!-- 5. Efector -->
+            <g id="node-efector" class="comp-node" onclick="pickReflexComp('efector')">
+              <rect x="124" y="134" width="72" height="48" rx="12" fill="#bbf7d0" stroke="#15803d" stroke-width="2" />
+              <text x="160" y="155" font-size="8" font-weight="800" fill="#166534" text-anchor="middle">5. Efector</text>
+              <text x="160" y="167" font-size="6.8" font-weight="700" fill="#15803d" text-anchor="middle">Mușchi / glandă</text>
+            </g>
+
+            <text x="160" y="200" font-size="7.2" font-weight="800" fill="#64748b" text-anchor="middle">Apasă pe oricare bloc pentru a-i citi descrierea</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="comp-pills">
+            <button type="button" class="c-pill active" id="pill-receptor" onclick="pickReflexComp('receptor')">1. Receptor</button>
+            <button type="button" class="c-pill" id="pill-aferenta" onclick="pickReflexComp('aferenta')">2. Cale aferentă</button>
+            <button type="button" class="c-pill" id="pill-centru" onclick="pickReflexComp('centru')">3. Centru nervos</button>
+            <button type="button" class="c-pill" id="pill-eferenta" onclick="pickReflexComp('eferenta')">4. Cale eferentă</button>
+            <button type="button" class="c-pill" id="pill-efector" onclick="pickReflexComp('efector')">5. Efector</button>
+          </div>
+
+          <div class="desc-panel">
+            <h3 id="comp-title">1. Receptor</h3>
+            <p id="comp-desc">Structură senzorială specializată (sau terminație nervoasă) care detectează variația stimulului și o transformă în impuls nervos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini-misiune (nu asociere): ordonarea traseului impulsului nervos -->
+    <section class="card">
+      <h2>Mini-misiune · Refă ordinea etapelor pe arcul reflex</h2>
+      <p class="card-lead">Apasă etapele în ordinea firească în care circulă impulsul nervos de la apariția stimulului până la răspuns (5 pași).</p>
+
+      <div class="seq-slots" id="seqSlots"></div>
+      <div class="step-bank" id="stepBank"></div>
+
+      <div class="fb" id="fbMission">Selectează etapele în ordine de la pasul 1 la pasul 5.</div>
+      <button type="button" class="btn" onclick="checkMission()">Verifică ordinea</button>
+      <button type="button" class="btn" onclick="hintMission()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetMission()">Reîncepe misiunea</button>
+    </section>
+  </main>
+
+  <script>
+    const reflexInfo = {
+      receptor: {
+        t: '1. Receptor',
+        d: 'Structură senzorială specializată (sau terminație nervoasă) care detectează variația stimulului și o transformă în impuls nervos.',
+        hint: 'Orice act reflex pornește de la structura care simte stimulul din mediul extern sau intern.'
+      },
+      aferenta: {
+        t: '2. Cale aferentă (senzitivă)',
+        d: 'Alcătuită din fibre nervoase senzitive (de ex. prin rădăcina dorsală a nervului spinal) care conduc impulsul de la receptor spre centrul nervos.',
+        hint: '„Aferent” înseamnă că duce semnalul dinspre periferie către centrul nervos.'
+      },
+      centru: {
+        t: '3. Centru nervos',
+        d: 'Zona din substanța cenușie (în măduva spinării sau encefal) unde sosește impulsul, se prelucrează informația și se elaborează comanda.',
+        hint: 'Aici se integrează semnalul și se „decide” răspunsul reflex.'
+      },
+      eferenta: {
+        t: '4. Cale eferentă (motorie)',
+        d: 'Alcătuită din fibre nervoase motorii (de ex. prin rădăcina ventrală) care poartă comanda de la centrul nervos spre organul efector.',
+        hint: '„Eferent” înseamnă că transmite comanda dinspre centru spre exterior/efector.'
+      },
+      efector: {
+        t: '5. Efector',
+        d: 'Organul care execută răspunsul reflex — cel mai adesea un mușchi (prin contracție) sau o glandă (prin secreție).',
+        hint: 'Este veriga finală care realizează acțiunea propriu-zisă.'
+      }
+    };
+
+    const defaultColors = {
+      receptor: { fill: '#fde68a', stroke: '#d97706' },
+      aferenta: { fill: '#dbeafe', stroke: '#145da0' },
+      centru: { fill: '#fbcfe8', stroke: '#be185d' },
+      eferenta: { fill: '#e0e7ff', stroke: '#4338ca' },
+      efector: { fill: '#bbf7d0', stroke: '#15803d' }
+    };
+
+    function pickReflexComp(key) {
+      Object.keys(defaultColors).forEach(k => {
+        const rect = document.getElementById('node-' + k).querySelector('rect');
+        rect.setAttribute('fill', k === key ? '#fef08a' : defaultColors[k].fill);
+        rect.setAttribute('stroke', k === key ? '#0f2942' : defaultColors[k].stroke);
+        rect.setAttribute('stroke-width', k === key ? '2.8' : '2');
+        document.getElementById('pill-' + k).classList.toggle('active', k === key);
+      });
+      document.getElementById('comp-title').textContent = reflexInfo[key].t;
+      document.getElementById('comp-desc').textContent = reflexInfo[key].d;
+    }
+
+    // Mini-misiune: ordonare 1..5
+    const correctOrder = [
+      { id: 's1', text: 'Stimulul este captat de receptor și generează impuls nervos.' },
+      { id: 's2', text: 'Impulsul urcă pe calea aferentă (senzitivă) spre centrul nervos.' },
+      { id: 's3', text: 'Centrul nervos prelucrează semnalul și trimite comanda.' },
+      { id: 's4', text: 'Comanda coboară pe calea eferentă (motorie).' },
+      { id: 's5', text: 'Efectorul (mușchi sau glandă) realizează răspunsul.' }
+    ];
+    const scrambledSteps = [
+      correctOrder[2],
+      correctOrder[4],
+      correctOrder[0],
+      correctOrder[3],
+      correctOrder[1]
+    ];
+
+    let chosenSeq = [];
+    let evalStates = null;
+
+    function renderMission() {
+      const slotsEl = document.getElementById('seqSlots');
+      const bankEl = document.getElementById('stepBank');
+      slotsEl.innerHTML = '';
+      bankEl.innerHTML = '';
+
+      for (let i = 0; i < 5; i++) {
+        const div = document.createElement('div');
+        let cls = 'slot';
+        if (chosenSeq[i]) cls += ' filled';
+        if (evalStates && evalStates[i] === true) cls += ' ok';
+        if (evalStates && evalStates[i] === false) cls += ' err';
+        div.className = cls;
+        div.textContent = `Pasul ${i + 1}: ` + (chosenSeq[i] ? chosenSeq[i].text : '— selectează o etapă —');
+        slotsEl.appendChild(div);
+      }
+
+      scrambledSteps.forEach(st => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-btn';
+        btn.textContent = st.text;
+        btn.disabled = chosenSeq.some(x => x.id === st.id);
+        btn.onclick = () => {
+          if (chosenSeq.length >= 5 || btn.disabled) return;
+          evalStates = null;
+          chosenSeq.push(st);
+          renderMission();
+        };
+        bankEl.appendChild(btn);
+      });
+    }
+
+    function checkMission() {
+      if (chosenSeq.length < 5) {
+        const fb = document.getElementById('fbMission');
+        fb.textContent = 'Selectează toate cele 5 etape înainte de verificare.';
+        fb.classList.remove('revealed');
+        return;
+      }
+      evalStates = chosenSeq.map((item, idx) => item.id === correctOrder[idx].id);
+      const allOk = evalStates.every(Boolean);
+      const fb = document.getElementById('fbMission');
+      if (allOk) {
+        fb.textContent = '✓ Ordine complet corectă! Traseul reflex urmărește: receptor → cale aferentă → centru nervos → cale eferentă → efector.';
+        fb.classList.add('revealed');
+      } else {
+        const wrongCount = evalStates.filter(x => !x).length;
+        fb.textContent = `Unele etape nu sunt pe locul potrivit (${wrongCount} poziții de revizuit). Apasă „Reîncepe misiunea” sau „💡 Indiciu de gândire”.`;
+        fb.classList.remove('revealed');
+      }
+      renderMission();
+    }
+
+    function hintMission() {
+      const nextIdx = chosenSeq.length < 5 ? chosenSeq.length : 0;
+      const keyMap = ['receptor', 'aferenta', 'centru', 'eferenta', 'efector'];
+      const fb = document.getElementById('fbMission');
+      fb.textContent = `💡 Indiciu de gândire pentru pasul ${nextIdx + 1}: ` + reflexInfo[keyMap[nextIdx]].hint;
+      fb.classList.remove('revealed');
+    }
+
+    function resetMission() {
+      chosenSeq = [];
+      evalStates = null;
+      const fb = document.getElementById('fbMission');
+      fb.textContent = 'Selectează etapele în ordine de la pasul 1 la pasul 5.';
+      fb.classList.remove('revealed');
+      renderMission();
+    }
+
+    pickReflexComp('receptor');
+    renderMission();
+  </script>
+</body>
+</html>

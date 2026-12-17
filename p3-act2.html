@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 Cele 12 perechi de nervi cranieni · Misiunea 03</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .panel { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); }
+    .general-desc { background: #eef7ff; border-left: 4px solid #145da0; border-radius: 14px; padding: 12px 15px; font-size: 0.89rem; color: #334e68; margin-bottom: 16px; }
+    .status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; margin-bottom: 18px; font-weight: 800; font-size: 0.9rem; }
+
+    .num-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; margin-bottom: 14px; }
+    .num-btn { padding: 9px 11px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.84rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .num-btn .desc-revealed { display: block; font-weight: 500; font-size: 0.77rem; color: #166534; margin-top: 3px; }
+
+    .pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .piece-btn { padding: 9px 11px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.83rem; cursor: pointer; text-align: left; color: #0f2942; }
+    .piece-btn.sel { border-color: #145da0; background: #145da0; color: #fff; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .num-list, .pieces { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p3.html">← Misiunea 03</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNP</div>
+    <h1>Cele 12 perechi de nervi cranieni</h1>
+    <p class="sub">Asociază fiecare nerv cranian cu cifra romană corespunzătoare (I–XII); descrierea apare după potrivirea corectă.</p>
+    <div class="tabs">
+      <a class="tab" href="p3-act1.html">01 Nervii spinali &amp; ganglioni</a>
+      <a class="tab active" href="p3-act2.html">02 12 nervi cranieni</a>
+      <a class="tab" href="p3-act3.html">03 Diferențe SNC vs SNP</a>
+    </div>
+
+    <section class="panel">
+      <div class="general-desc">
+        <strong>Nervii cranieni (12 perechi, notate I–XII)</strong> sunt nervi periferici legați de encefal. Pot fi senzoriali (conduc impulsuri senzoriale), motori (comandă mișcări oculare, ale limbii, gâtului) sau micști (conțin atât fibre senzitive, cât și motorii).
+      </div>
+
+      <div class="status">
+        <span id="score">0 / 12 asociați</span>
+        <span style="font-size:0.84rem;color:#52606d;">Selectează un nerv și apoi cifra romană (I–XII)</span>
+      </div>
+
+      <h3 style="margin-bottom:8px;font-size:0.96rem;">Cifrele romane (I–XII)</h3>
+      <div class="num-list" id="numList"></div>
+
+      <h3 style="margin-bottom:8px;font-size:0.96rem;">Denumirile nervilor cranieni</h3>
+      <div class="pieces" id="pieceList"></div>
+
+      <div class="fb" id="fb">Selectează un nerv cranian și apoi cifra romană corespunzătoare.</div>
+      <button type="button" class="btn" onclick="askHint()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetCr()">Reîncepe</button>
+    </section>
+  </main>
+
+  <script>
+    const cranial12 = [
+      { id: 1, roman: 'I', name: 'Olfactiv', hint: 'Este primul nerv cranian, legat de miros.', desc: 'Senzorial: conduce impulsurile olfactive de la mucoasa nazală.' },
+      { id: 2, roman: 'II', name: 'Optic', hint: 'Este al doilea nerv cranian, legat de vedere.', desc: 'Senzorial: conduce impulsurile vizuale de la retină.' },
+      { id: 3, roman: 'III', name: 'Oculomotor', hint: 'Comandă majoritatea mișcărilor globului ocular și pleoapei.', desc: 'Motor: inervează mușchi extrinseci ai globului ocular și ridicătorul pleoapei.' },
+      { id: 4, roman: 'IV', name: 'Trohlear', hint: 'Este al patrulea nerv cranian, motor pentru un mușchi oblic al ochiului.', desc: 'Motor: inervează mușchiul oblic superior al globului ocular.' },
+      { id: 5, roman: 'V', name: 'Trigemen', hint: 'Este al cincilea nerv cranian, mixt, cu trei ramuri pentru față și masticație.', desc: 'Mixt: sensibilitatea feței și inervația motorie a mușchilor masticatori.' },
+      { id: 6, roman: 'VI', name: 'Abducens', hint: 'Este al șaselea nerv cranian, motor pentru mușchiul drept lateral al ochiului.', desc: 'Motor: inervează mușchiul drept lateral al globului ocular.' },
+      { id: 7, roman: 'VII', name: 'Facial', hint: 'Este al șaptelea nerv cranian, mixt, implicat în mimica feței.', desc: 'Mixt: comanda motorie a mușchilor mimicii și fibre senzitive/secretoare.' },
+      { id: 8, roman: 'VIII', name: 'Vestibulocohlear', hint: 'Este al optulea nerv cranian, legat de echilibru și auz.', desc: 'Senzorial: conduce informații vestibulare (echilibru) și auditive (auz).' },
+      { id: 9, roman: 'IX', name: 'Glosofaringian', hint: 'Este al nouălea nerv cranian, mixt, pentru faringe și gustul posterior al limbii.', desc: 'Mixt: sensibilitate gustativă/generală și motricitate la nivelul faringelui.' },
+      { id: 10, roman: 'X', name: 'Vag', hint: 'Este al zecelea nerv cranian, mixt, cu traiect lung spre gât, torace și abdomen.', desc: 'Mixt: inervează viscere toraco-abdominale, faringe și laringe.' },
+      { id: 11, roman: 'XI', name: 'Accesor', hint: 'Este al unsprezecelea nerv cranian, motor pentru mușchi ai gâtului/umerilor.', desc: 'Motor: inervează mușchii sternocleidomastoidian și trapez.' },
+      { id: 12, roman: 'XII', name: 'Hipoglos', hint: 'Este ultimul nerv cranian (al XII-lea), motor pentru musculatura limbii.', desc: 'Motor: controlează mișcările limbii.' }
+    ];
+
+    const shuffled = [
+      cranial12[4], cranial12[11], cranial12[1], cranial12[7],
+      cranial12[9], cranial12[0], cranial12[6], cranial12[2],
+      cranial12[10], cranial12[3], cranial12[8], cranial12[5]
+    ];
+
+    let sel = null, lastId = 1, done = new Set();
+
+    function setFb(txt, rev = false) {
+      const el = document.getElementById('fb');
+      el.textContent = txt;
+      el.classList.toggle('revealed', rev);
+    }
+
+    function pickPiece(id) {
+      lastId = id;
+      const it = cranial12.find(x => x.id === id);
+      if (done.has(id)) { setFb('✓ ' + it.name + ' (' + it.roman + '): ' + it.desc, true); return; }
+      sel = id;
+      setFb('Nerv selectat: ' + it.name + '. Alege cifra romană corespunzătoare (I–XII).');
+      render();
+    }
+
+    function clickNum(numId) {
+      lastId = numId;
+      const it = cranial12.find(x => x.id === numId);
+      if (done.has(numId)) { setFb('✓ ' + it.roman + ' – ' + it.name + ': ' + it.desc, true); return; }
+      if (!sel) { setFb('Cifra ' + it.roman + ' a fost atinsă. Selectează un nerv cranian și apoi cifra ' + it.roman + '.'); return; }
+      if (sel === numId) {
+        done.add(numId); sel = null;
+        setFb('✓ Corect! ' + it.roman + ' este ' + it.name + '. Descriere: ' + it.desc, true);
+      } else {
+        setFb('Nu se potrivește. Încearcă din nou sau apasă „💡 Indiciu de gândire”.');
+      }
+      render();
+    }
+
+    function askHint() {
+      const t = sel || (!done.has(lastId) ? lastId : cranial12.find(x => !done.has(x.id))?.id);
+      if (!t) { setFb('✓ Ai asociat toate cele 12 perechi de nervi cranieni!', true); return; }
+      setFb('💡 Indiciu de gândire: ' + cranial12.find(x => x.id === t).hint);
+    }
+
+    function render() {
+      const nBox = document.getElementById('numList'), pBox = document.getElementById('pieceList');
+      nBox.innerHTML = ''; pBox.innerHTML = '';
+      cranial12.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'num-btn' + (done.has(it.id) ? ' ok' : '');
+        b.innerHTML = done.has(it.id) ? `${it.roman} · ${it.name} ✓<span class="desc-revealed">${it.desc}</span>` : `${it.roman}`;
+        b.onclick = () => clickNum(it.id);
+        nBox.appendChild(b);
+      });
+      shuffled.forEach(it => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'piece-btn' + (sel === it.id ? ' sel' : '') + (done.has(it.id) ? ' ok' : '');
+        b.textContent = it.name;
+        b.onclick = () => pickPiece(it.id);
+        pBox.appendChild(b);
+      });
+      document.getElementById('score').textContent = done.size + ' / 12 asociați';
+    }
+
+    function resetCr() { sel = null; lastId = 1; done.clear(); setFb('Selectează un nerv cranian și apoi cifra romană corespunzătoare.'); render(); }
+
+    render();
+  </script>
+</body>
+</html>

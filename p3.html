@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misiunea 03 · Sistemul nervos periferic</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .page { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .hero {
+      background: linear-gradient(120deg, #fff5f8 0%, #ffffff 55%, #eaf5ff 100%);
+      border-radius: 28px; padding: 38px 36px; display: grid; grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px; align-items: center; box-shadow: 0 12px 30px rgba(15, 41, 66, 0.05); margin-bottom: 24px;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #334e68; margin-bottom: 10px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #be185d; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .hero p { color: #52606d; font-size: 0.96rem; margin-bottom: 20px; max-width: 48ch; }
+    .btn-dark { display: inline-block; background: #145da0; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 999px; }
+    .intro-time { margin-top: 12px; font-size: 0.8rem; color: #7b8794; }
+
+    .card-sec { background: #ffffff; border-radius: 26px; padding: 30px 28px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.04); margin-bottom: 24px; }
+    .card-sec h2 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-lead { color: #52606d; font-size: 0.94rem; margin-bottom: 20px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .role-card { background: linear-gradient(180deg, #fff8fb 0%, #ffffff 70%); border: 1px solid #edf2f7; border-radius: 18px; padding: 16px 14px; }
+    .ico-box { width: 28px; height: 28px; border-radius: 8px; background: #fce7f3; color: #be185d; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; margin-bottom: 10px; }
+    .role-card h3 { font-size: 0.95rem; margin-bottom: 6px; }
+    .role-card p { font-size: 0.8rem; color: #627d98; }
+
+    .atlas { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 24px; align-items: start; }
+    .diag-box { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .diag-cap { font-size: 0.76rem; color: #7b8794; margin-top: 8px; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill { padding: 8px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #102a43; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .pill.active { background: #145da0; color: #fff; border-color: #145da0; }
+
+    .pink-panel { background: #fdf2f7; border-radius: 22px; padding: 22px; }
+    .pink-panel h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .pink-panel p { font-size: 0.9rem; color: #334e68; margin-bottom: 14px; }
+    .sub-lbl { font-size: 0.82rem; font-weight: 800; margin-bottom: 8px; color: #102a43; }
+    .chips-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .chip { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; font-weight: 700; color: #102a43; }
+    .example-box { background: #ffffff; border-left: 4px solid #b8336a; border-radius: 12px; padding: 12px 14px; font-size: 0.86rem; }
+    .example-box strong { display: block; color: #b8336a; margin-bottom: 3px; }
+
+    .acts-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .act-card { border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px; background: #f9fcff; display: flex; flex-direction: column; justify-content: space-between; }
+    .act-card a { color: #145da0; font-weight: 800; text-decoration: none; margin-top: 12px; display: inline-block; font-size: 0.9rem; }
+
+    @media (max-width: 860px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero, .atlas, .acts-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .grid-4, .chips-2x2 { grid-template-columns: 1fr; } .hero h1 { font-size: 2.1rem; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> MISIUNEA 03 · SISTEMUL NERVOS PERIFERIC</div>
+        <h1>Sistemul nervos<br />periferic</h1>
+        <p>
+          Alcătuit din nervi și ganglioni nervoși situați în afara sistemului nervos central, SNP conduce
+          impulsuri senzitive și motorii între SNC, receptori și efectori.
+        </p>
+        <a class="btn-dark" href="#atlas">Explorează mini-atlasul ↓</a>
+        <div class="intro-time">⏱ Introducere: ~2–3 min · 3 activități scurte cu mini-misiuni</div>
+      </div>
+
+      <div style="text-align:center;">
+        <svg viewBox="0 0 250 175" width="100%" role="img" aria-label="Medalion sistem nervos periferic: nervi și ganglioni">
+          <defs>
+            <linearGradient id="p3Grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#fce7f3" />
+            </linearGradient>
+          </defs>
+          <path d="M 35 26 Q 125 6 212 34 Q 232 88 194 138 Q 118 160 36 130 Q 12 80 35 26 Z" fill="url(#p3Grad)" />
+          <!-- Ax central estompat -->
+          <rect x="120" y="34" width="8" height="106" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.3" />
+          <!-- Nervi cranieni și spinali -->
+          <path d="M 120 46 L 78 38 M 128 52 L 172 44 M 120 78 L 72 86 M 128 78 L 176 86 M 120 106 L 72 122 M 128 106 L 176 122"
+                stroke="#145da0" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Ganglioni nervoși -->
+          <circle cx="96" cy="82" r="5.5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.6" />
+          <circle cx="152" cy="82" r="5.5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.6" />
+          <circle cx="96" cy="114" r="5.5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.6" />
+          <circle cx="152" cy="114" r="5.5" fill="#fbcfe8" stroke="#be185d" stroke-width="1.6" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="eyebrow"><span class="dot"></span> NERVI ȘI GANGLIONI</div>
+      <h2>Din ce este format sistemul nervos periferic?</h2>
+      <p class="sec-lead">În afara encefalului și măduvei spinării, SNP reunește nervii și ganglionii nervoși.</p>
+
+      <div class="grid-4">
+        <div class="role-card">
+          <div class="ico-box">NS</div>
+          <h3>Nervi spinali</h3>
+          <p>31 de perechi de nervi micști legați de măduva spinării prin două rădăcini.</p>
+        </div>
+        <div class="role-card">
+          <div class="ico-box">NC</div>
+          <h3>12 perechi nervi cranieni</h3>
+          <p>Legați de encefal; pot fi senzoriali, motori sau micști.</p>
+        </div>
+        <div class="role-card">
+          <div class="ico-box">G</div>
+          <h3>Ganglioni nervoși</h3>
+          <p>Grupări de corpuri celulare ale neuronilor situate în afara SNC (ex. ganglionul spinal).</p>
+        </div>
+        <div class="role-card">
+          <div class="ico-box">F</div>
+          <h3>Fibre nervoase</h3>
+          <p>Prelungiri neuronale (axoni/dendrite) grupate în fascicule învelite în teci conjunctive.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-sec" id="atlas">
+      <div class="eyebrow"><span class="dot"></span> MINI-ATLAS INTERACTIV · NERVI ȘI GANGLIONI</div>
+      <h2>Două mari categorii de nervi periferici</h2>
+      <p class="sec-lead">Comută între Nervii spinali &amp; ganglioni și Cele 12 perechi de nervi cranieni.</p>
+
+      <div class="atlas">
+        <div class="diag-box">
+          <svg viewBox="0 0 250 255" width="100%" role="img" aria-label="Schemă nervi cranieni, ganglioni și nervi spinali">
+            <rect x="6" y="6" width="238" height="243" rx="18" fill="#ffffff" />
+
+            <!-- Grup 1: Nervi spinali și ganglioni -->
+            <g id="grp-spinali">
+              <rect x="118" y="88" width="12" height="126" rx="6" fill="#dbeafe" stroke="#145da0" stroke-width="1.6" />
+              <line x1="118" y1="116" x2="64" y2="116" stroke="#145da0" stroke-width="2.2" />
+              <line x1="130" y1="116" x2="184" y2="116" stroke="#145da0" stroke-width="2.2" />
+              <line x1="118" y1="154" x2="64" y2="162" stroke="#145da0" stroke-width="2.2" />
+              <line x1="130" y1="154" x2="184" y2="162" stroke="#145da0" stroke-width="2.2" />
+              <!-- Ganglioni -->
+              <circle cx="92" cy="116" r="6" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8" />
+              <circle cx="156" cy="116" r="6" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8" />
+              <text x="64" y="106" font-size="7" font-weight="800" fill="#145da0" text-anchor="middle">NERV SPINAL</text>
+              <text x="92" y="132" font-size="6.6" font-weight="800" fill="#9d174d" text-anchor="middle">GANGLION</text>
+            </g>
+
+            <!-- Grup 2: 12 perechi nervi cranieni -->
+            <g id="grp-cranieni" opacity="0.28">
+              <ellipse cx="124" cy="54" rx="34" ry="22" fill="#fde68a" stroke="#d97706" stroke-width="1.8" />
+              <path d="M 94 46 L 54 34 M 90 54 L 48 54 M 96 64 L 58 76 M 154 46 L 194 34 M 158 54 L 200 54 M 152 64 L 190 76"
+                    stroke="#be185d" stroke-width="2" stroke-linecap="round" />
+              <text x="124" y="57" font-size="7" font-weight="800" fill="#78350f" text-anchor="middle">12 PERECHI</text>
+              <text x="124" y="85" font-size="6.6" font-weight="800" fill="#be185d" text-anchor="middle">NERVI CRANIENI (I–XII)</text>
+            </g>
+          </svg>
+          <div class="diag-cap">Schemă SNP · nervi spinali cu ganglioni și cele 12 perechi de nervi cranieni</div>
+        </div>
+
+        <div>
+          <div class="pills">
+            <button type="button" class="pill active" id="btn-sp" onclick="pickSNP('sp')">✦ Nervi spinali &amp; ganglioni</button>
+            <button type="button" class="pill" id="btn-cr" onclick="pickSNP('cr')">✛ 12 perechi nervi cranieni</button>
+          </div>
+
+          <div class="pink-panel">
+            <h3 id="t-panel">Nervi spinali și ganglioni</h3>
+            <p id="d-panel">31 de perechi de nervi micști care pornesc de la măduva spinării și prezintă ganglioni nervoși (precum ganglionul spinal) pe rădăcina senzitivă.</p>
+
+            <div class="sub-lbl">Elemente cheie:</div>
+            <div class="chips-2x2">
+              <div class="chip" id="c1">Rădăcină dorsală (senzitivă)</div>
+              <div class="chip" id="c2">Ganglion spinal</div>
+              <div class="chip" id="c3">Rădăcină ventrală (motorie)</div>
+              <div class="chip" id="c4">Trunchi și ramuri mixte</div>
+            </div>
+
+            <div class="example-box">
+              <strong>Exemplu completat</strong>
+              <span id="e-panel">Corpii neuronilor senzitivi se află în ganglionul spinal, iar axonii lor pătrund în cornul posterior al măduvei spinării.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-sec">
+      <div class="eyebrow"><span class="dot"></span> ACUM E RÂNDUL TĂU</div>
+      <h2>Alege o activitate</h2>
+      <p class="sec-lead">Parcurge cele trei activități ale Misiunii 03.</p>
+
+      <div class="acts-3">
+        <div class="act-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">01 / 03 </div>
+            <h3 style="margin-bottom:6px;">Nervii spinali și ganglionii</h3>
+            <p style="font-size:0.86rem;color:#627d98;">Asociere cu apariția descrierii și ordonarea traseului impulsului.</p>
+          </div>
+          <a href="p3-act1.html">Deschide →</a>
+        </div>
+
+        <div class="act-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">02 / 03 </div>
+            <h3 style="margin-bottom:6px;">Cele 12 perechi de nervi cranieni</h3>
+            <p style="font-size:0.86rem;color:#627d98;">Toate cele 12 perechi (I–XII), asociere și descrierea fiecăreia.</p>
+          </div>
+          <a href="p3-act2.html">Explorează →</a>
+        </div>
+
+        <div class="act-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">03 / 03 </div>
+            <h3 style="margin-bottom:6px;">Diferențe între SNC și SNP</h3>
+            <p style="font-size:0.86rem;color:#627d98;">Comparație clară între sistemul nervos central și cel periferic.</p>
+          </div>
+          <a href="p3-act3.html">Rezolvă →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function pickSNP(mode) {
+      const sp = mode === 'sp';
+      document.getElementById('btn-sp').classList.toggle('active', sp);
+      document.getElementById('btn-cr').classList.toggle('active', !sp);
+      document.getElementById('grp-spinali').setAttribute('opacity', sp ? '1' : '0.28');
+      document.getElementById('grp-cranieni').setAttribute('opacity', sp ? '0.28' : '1');
+      if (sp) {
+        document.getElementById('t-panel').textContent = 'Nervi spinali și ganglioni';
+        document.getElementById('d-panel').textContent = '31 de perechi de nervi micști care pornesc de la măduva spinării și prezintă ganglioni nervoși (precum ganglionul spinal) pe rădăcina senzitivă.';
+        document.getElementById('c1').textContent = 'Rădăcină dorsală (senzitivă)';
+        document.getElementById('c2').textContent = 'Ganglion spinal';
+        document.getElementById('c3').textContent = 'Rădăcină ventrală (motorie)';
+        document.getElementById('c4').textContent = 'Trunchi și ramuri mixte';
+        document.getElementById('e-panel').textContent = 'Corpii neuronilor senzitivi se află în ganglionul spinal, iar axonii lor pătrund în cornul posterior al măduvei spinării.';
+      } else {
+        document.getElementById('t-panel').textContent = 'Cele 12 perechi de nervi cranieni';
+        document.getElementById('d-panel').textContent = 'Nervi periferici legați de encefal, numerotați de la I la XII (olfactiv, optic, oculomotor, trohlear, trigemen, abducens, facial, vestibulocohlear, glosofaringian, vag, accesor, hipoglos).';
+        document.getElementById('c1').textContent = 'Senzoriali (I, II, VIII)';
+        document.getElementById('c2').textContent = 'Motori (III, IV, VI, XI, XII)';
+        document.getElementById('c3').textContent = 'Micști (V, VII, IX, X)';
+        document.getElementById('c4').textContent = 'Ganglioni cranieni asociați';
+        document.getElementById('e-panel').textContent = 'Nervul optic (II) este senzorial pentru vedere, iar nervul facial (VII) este mixt (cu rol motor în mimica feței).';
+      }
+    }
+  </script>
+</body>
+</html>

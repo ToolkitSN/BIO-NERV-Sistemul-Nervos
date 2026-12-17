@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Măduva spinării · Misiunea 02</title>
+  <style>
+.bn-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 249, 253, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .bn-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bn-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #0b2540;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .bn-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #c4b5fd 0%, #93c5fd 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .bn-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bn-link {
+    text-decoration: none;
+    color: #334e68;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .bn-link:hover {
+    background: #eef7ff;
+    color: #0b2540;
+  }
+  .bn-link.is-active {
+    background: #fce7f3;
+    color: #b8336a;
+    font-weight: 700;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f9fd; color: #0f2942; line-height: 1.5; min-height: 100vh; }
+    .topbar { max-width: 1040px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .topbar a { color: #145da0; font-weight: 700; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 20px 64px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin-bottom: 6px; }
+    h1 { font-size: 2.1rem; margin-bottom: 6px; }
+    .sub { color: #52606d; font-size: 0.94rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border-radius: 999px; background: #e0f2fe; color: #145da0; text-decoration: none; font-weight: 700; font-size: 0.86rem; }
+    .tab.active { background: #145da0; color: #fff; }
+
+    .panel { background: #fff; border-radius: 26px; padding: 26px; box-shadow: 0 10px 26px rgba(15, 41, 66, 0.05); }
+    .general-desc { background: #eef7ff; border-left: 4px solid #145da0; border-radius: 14px; padding: 12px 15px; font-size: 0.89rem; color: #334e68; margin-bottom: 16px; }
+    .status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; margin-bottom: 18px; font-weight: 800; font-size: 0.9rem; }
+
+    .grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
+    .diag { background: #eef7ff; border-radius: 20px; padding: 16px; text-align: center; }
+    .diag svg { max-width: 100%; height: auto; }
+    .pin { cursor: pointer; }
+
+    .num-list { display: flex; flex-direction: column; gap: 8px; background: #f0f8ff; padding: 14px; border-radius: 16px; margin-bottom: 14px; }
+    .num-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.86rem; text-align: left; cursor: pointer; color: #0f2942; }
+    .num-btn .desc-revealed { display: block; font-weight: 500; font-size: 0.81rem; color: #166534; margin-top: 4px; }
+
+    .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .piece-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: left; color: #0f2942; }
+    .piece-btn.sel { border-color: #145da0; background: #145da0; color: #fff; }
+    .ok { border-color: #16a34a !important; background: #dcfce7 !important; color: #14532d !important; }
+
+    .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; font-size: 0.88rem; font-weight: 600; }
+    .fb.revealed { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .btn { margin-top: 12px; padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem; margin-right: 8px; }
+
+    @media (max-width: 840px) { .grid, .pieces { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="bn-nav-wrap">
+  <nav class="bn-nav" aria-label="Navigare principală">
+    <a class="bn-brand" href="index.html">
+      <span class="bn-badge">B</span>
+      <span>BIO-NERV</span>
+    </a>
+    <div class="bn-links">
+      <a class="bn-link" data-nav="index" href="index.html">Acasă</a>
+      <a class="bn-link" data-nav="p1" href="p1.html">Neuron</a>
+      <a class="bn-link" data-nav="p2" href="p2.html">SNC</a>
+      <a class="bn-link" data-nav="p3" href="p3.html">SNP</a>
+      <a class="bn-link" data-nav="p4" href="p4.html">SNV</a>
+      <a class="bn-link" data-nav="ghid" href="ghid.html">Mini-ghid</a>
+      <a class="bn-link" data-nav="surse" href="surse.html">Surse</a>
+    </div>
+  </nav>
+</header>
+<script>
+  (function () {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    let key = "index";
+    if (file.startsWith("p1")) key = "p1";
+    else if (file.startsWith("p2")) key = "p2";
+    else if (file.startsWith("p3")) key = "p3";
+    else if (file.startsWith("p4")) key = "p4";
+    else if (file.startsWith("ghid")) key = "ghid";
+    else if (file.startsWith("surse")) key = "surse";
+    document.querySelectorAll(".bn-link[data-nav]").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === key);
+    });
+  })();
+</script>
+  <div class="topbar"><a href="p2.html">← Misiunea 02</a><a href="index.html">Acasă</a></div>
+  <main class="wrap">
+    <div class="eyebrow">LABORATORUL SNC</div>
+    <h1>Măduva spinării: secțiune transversală</h1>
+    <p class="sub">Asociază fiecare componentă cu numărul ei de pe secțiune. După potrivirea corectă, vei descoperi descrierea acelei componente.</p>
+    <div class="tabs">
+      <a class="tab active" href="p2-act1.html">01 Măduva spinării</a>
+      <a class="tab" href="p2-act2.html">02 Encefalul</a>
+      <a class="tab" href="p2-act3.html">03 Actul reflex</a>
+    </div>
+
+    <section class="panel">
+      <div class="general-desc">
+        <strong>Măduva spinării</strong> este segmentul inferior al sistemului nervos central, localizat în <strong>canalul vertebral al coloanei vertebrale</strong>, continuând bulbul rahidian de la gaura occipitală până în regiunea lombară superioară (L1–L2), unde se termină prin conul medular; îndeplinește atât funcții reflexe, cât și de conducere.
+      </div>
+
+      <div class="status">
+        <span id="lives">♥♥♥ · 3 vieți</span>
+        <span id="score">0 / 6 asociate</span>
+        <label style="font-weight:700;font-size:0.86rem;"><input type="checkbox" id="unlim" /> Exersare fără limită</label>
+      </div>
+
+      <div class="grid">
+        <!-- Secțiune transversală măduva spinării cu săgeți spre reperele 1..6 -->
+        <div class="diag">
+          <svg viewBox="0 0 290 250" width="100%" role="img" aria-label="Secțiune transversală prin măduva spinării cu săgeți spre reperele 1..6">
+            <defs>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#145da0" />
+              </marker>
+              <marker id="arrowPink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d" />
+              </marker>
+              <marker id="arrowDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2942" />
+              </marker>
+            </defs>
+
+            <rect x="6" y="6" width="278" height="238" rx="16" fill="#ffffff" />
+
+            <!-- Contur măduva spinării (substanță albă) -->
+            <path d="M 145 48 C 200 48, 230 84, 230 124 C 230 164, 200 198, 151 198 L 149 174 L 141 174 L 139 198 C 90 198, 60 164, 60 124 C 60 84, 90 48, 145 48 Z"
+                  fill="#dbeafe" stroke="#145da0" stroke-width="2.2" />
+
+            <!-- Șanț median posterior -->
+            <line x1="145" y1="48" x2="145" y2="88" stroke="#145da0" stroke-width="1.8" stroke-dasharray="3 2" />
+
+            <!-- Substanța cenușie în formă de H -->
+            <path d="M 103 78 C 109 74, 118 88, 124 109 L 166 109 C 172 88, 181 74, 187 78 C 193 82, 185 105, 181 122 C 187 141, 196 160, 188 168 C 180 174, 169 153, 163 135 L 127 135 C 121 153, 110 174, 102 168 C 94 160, 103 141, 109 122 C 105 105, 97 82, 103 78 Z"
+                  fill="#fbcfe8" stroke="#be185d" stroke-width="2" />
+
+            <!-- Canal ependimar -->
+            <circle cx="145" cy="122" r="4.5" fill="#ffffff" stroke="#0f2942" stroke-width="1.8" />
+
+            <!-- 1: Substanța albă -->
+            <g class="pin" onclick="clickNumber(1)">
+              <line x1="36" y1="124" x2="66" y2="124" stroke="#145da0" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+              <circle cx="25" cy="124" r="10.5" fill="#ffffff" stroke="#145da0" stroke-width="2" />
+              <text x="25" y="128" font-size="9.5" font-weight="800" fill="#145da0" text-anchor="middle">1</text>
+            </g>
+
+            <!-- 2: Substanța cenușie -->
+            <g class="pin" onclick="clickNumber(2)">
+              <line x1="252" y1="122" x2="184" y2="122" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrowPink)" />
+              <circle cx="263" cy="122" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="263" y="126" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">2</text>
+            </g>
+
+            <!-- 3: Coarnele anterioare -->
+            <g class="pin" onclick="clickNumber(3)">
+              <line x1="52" y1="186" x2="96" y2="164" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrowPink)" />
+              <circle cx="42" cy="191" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="42" y="195" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">3</text>
+            </g>
+
+            <!-- 4: Coarnele posterioare -->
+            <g class="pin" onclick="clickNumber(4)">
+              <line x1="234" y1="68" x2="190" y2="82" stroke="#be185d" stroke-width="1.8" marker-end="url(#arrowPink)" />
+              <circle cx="245" cy="64" r="10.5" fill="#ffffff" stroke="#be185d" stroke-width="2" />
+              <text x="245" y="68" font-size="9.5" font-weight="800" fill="#be185d" text-anchor="middle">4</text>
+            </g>
+
+            <!-- 5: Canalul ependimar -->
+            <g class="pin" onclick="clickNumber(5)">
+              <line x1="145" y1="54" x2="145" y2="114" stroke="#0f2942" stroke-width="1.7" marker-end="url(#arrowDark)" />
+              <circle cx="145" cy="43" r="10.5" fill="#ffffff" stroke="#0f2942" stroke-width="2" />
+              <text x="145" y="47" font-size="9.5" font-weight="800" fill="#0f2942" text-anchor="middle">5</text>
+            </g>
+
+            <!-- 6: Fisura mediană anterioară -->
+            <g class="pin" onclick="clickNumber(6)">
+              <line x1="145" y1="212" x2="145" y2="194" stroke="#145da0" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+              <circle cx="145" cy="223" r="10.5" fill="#ffffff" stroke="#145da0" stroke-width="2" />
+              <text x="145" y="227" font-size="9.5" font-weight="800" fill="#145da0" text-anchor="middle">6</text>
+            </g>
+
+            <text x="145" y="22" font-size="7.2" font-weight="800" fill="#64748b" text-anchor="middle">POSTERIOR (DORSAL)</text>
+            <text x="145" y="242" font-size="7.2" font-weight="800" fill="#64748b" text-anchor="middle">ANTERIOR (VENTRAL)</text>
+          </svg>
+          <p style="font-size:0.78rem;color:#52606d;margin-top:8px;">
+            Selectează o componentă și apoi numărul ei de pe desen sau din listă.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:8px;font-size:0.96rem;">Numerele de pe desen</h3>
+          <div class="num-list" id="numList"></div>
+
+          <h3 style="margin-bottom:8px;font-size:0.96rem;">Componentele</h3>
+          <div class="pieces" id="pieceList"></div>
+        </div>
+      </div>
+
+      <div class="fb" id="fb">Selectează o componentă și apoi numărul corespunzător.</div>
+      <button type="button" class="btn" onclick="askHint()">💡 Indiciu de gândire</button>
+      <button type="button" class="btn" onclick="resetMaduva()">Reîncepe</button>
+    </section>
+  </main>
+
+  <script>
+    const itemsMaduva = [
+      {
+        id: 1,
+        name: 'Substanța albă',
+        hint: 'Ocupă zona periferică din jurul literei H și este alcătuită din fibre nervoase mielinizate grupate în cordoane.',
+        desc: 'Dispusă la periferie sub formă de cordoane (anterioare, laterale, posterioare); conține fascicule de fibre mielinizate care conduc impulsuri ascendent și descendent.'
+      },
+      {
+        id: 2,
+        name: 'Substanța cenușie',
+        hint: 'Se află în interiorul măduvei spinării și are aspectul caracteristic al literei „H” (sau de fluture).',
+        desc: 'Dispusă la interior în formă de H; este alcătuită din corpii celulari ai neuronilor și constituie sediul centrilor nervoși medulari.'
+      },
+      {
+        id: 3,
+        name: 'Coarnele anterioare (ventrale)',
+        hint: 'Privește partea inferioară (ventrală) a literei H: sunt mai scurte și mai late și conțin neuroni somatomotori.',
+        desc: 'Prelungirile anterioare ale substanței cenușii; conțin neuroni motori ai căror axoni părăsesc măduva prin rădăcina ventrală spre mușchi.'
+      },
+      {
+        id: 4,
+        name: 'Coarnele posterioare (dorsale)',
+        hint: 'Privește partea superioară (dorsală) a literei H: sunt mai subțiri și primesc informații senzitive.',
+        desc: 'Prelungirile posterioare ale substanței cenușii; conțin neuroni somatosenzitivi care primesc impulsuri dinspre receptorii periferici.'
+      },
+      {
+        id: 5,
+        name: 'Canalul ependimar',
+        hint: 'Este orificiul central îngust situat chiar în mijlocul punții de substanță cenușie (comisura cenușie).',
+        desc: 'Canal îngust situat în centrul substanței cenușii, străbătut de lichid cefalorahidian (LCR).'
+      },
+      {
+        id: 6,
+        name: 'Fisura mediană anterioară',
+        hint: 'Este adâncitura mai largă de pe fața anterioară (ventrală) care împarte parțial măduva în două jumătăți simetrice.',
+        desc: 'Adâncitură longitudinală situată pe fața anterioară a măduvei spinării, care delimitează cordoanele anterioare ale substanței albă.'
+      }
+    ];
+
+    const shuffledPieces = [
+      itemsMaduva[3],
+      itemsMaduva[0],
+      itemsMaduva[4],
+      itemsMaduva[1],
+      itemsMaduva[5],
+      itemsMaduva[2]
+    ];
+
+    let selComp = null;
+    let lastTouchedId = 1;
+    let lives = 3;
+    let done = new Set();
+
+    function setFeedback(text, isRevealed = false) {
+      const fb = document.getElementById('fb');
+      fb.textContent = text;
+      fb.classList.toggle('revealed', isRevealed);
+    }
+
+    function selectComponent(id) {
+      lastTouchedId = id;
+      const item = itemsMaduva.find(x => x.id === id);
+      if (done.has(id)) {
+        setFeedback('✓ ' + item.name + ' (' + item.id + '): ' + item.desc, true);
+        return;
+      }
+      selComp = id;
+      setFeedback('Componentă selectată: ' + item.name + '. Alege numărul corespunzător.', false);
+      render();
+    }
+
+    function clickNumber(numId) {
+      lastTouchedId = numId;
+      const item = itemsMaduva.find(x => x.id === numId);
+      if (done.has(numId)) {
+        setFeedback('✓ ' + item.id + ' – ' + item.name + ': ' + item.desc, true);
+        return;
+      }
+      if (!selComp) {
+        setFeedback('Numărul ' + numId + ' a fost atins. Selectează o componentă și apoi numărul ' + numId + '.', false);
+        return;
+      }
+      if (selComp === numId) {
+        done.add(numId);
+        selComp = null;
+        setFeedback('✓ Corect! ' + item.id + ' este ' + item.name + '. Descriere: ' + item.desc, true);
+      } else {
+        if (!document.getElementById('unlim').checked) {
+          lives = Math.max(0, lives - 1);
+        }
+        setFeedback('Nu se potrivește. Încearcă din nou sau apasă „💡 Indiciu de gândire”.', false);
+      }
+      render();
+    }
+
+    function askHint() {
+      const targetId = selComp || (!done.has(lastTouchedId) ? lastTouchedId : (itemsMaduva.find(x => !done.has(x.id))?.id));
+      if (!targetId) {
+        setFeedback('✓ Ai asociat toate cele 6 componente ale măduvei spinării!', true);
+        return;
+      }
+      const item = itemsMaduva.find(x => x.id === targetId);
+      setFeedback('💡 Indiciu de gândire: ' + item.hint, false);
+    }
+
+    function render() {
+      const nList = document.getElementById('numList');
+      const pList = document.getElementById('pieceList');
+      nList.innerHTML = '';
+      pList.innerHTML = '';
+
+      itemsMaduva.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'num-btn' + (done.has(item.id) ? ' ok' : '');
+        if (done.has(item.id)) {
+          b.innerHTML = `${item.id} · ${item.name} ✓<span class="desc-revealed">${item.desc}</span>`;
+        } else {
+          b.textContent = `${item.id}`;
+        }
+        b.onclick = () => clickNumber(item.id);
+        nList.appendChild(b);
+      });
+
+      shuffledPieces.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'piece-btn' + (selComp === item.id ? ' sel' : '') + (done.has(item.id) ? ' ok' : '');
+        b.textContent = item.name;
+        b.onclick = () => selectComponent(item.id);
+        pList.appendChild(b);
+      });
+
+      const unlim = document.getElementById('unlim').checked;
+      document.getElementById('lives').textContent = unlim
+        ? '∞ Exersare fără limită'
+        : ('♥'.repeat(lives) + ' · ' + lives + ' vieți');
+      document.getElementById('score').textContent = done.size + ' / 6 asociate';
+    }
+
+    function resetMaduva() {
+      selComp = null;
+      lastTouchedId = 1;
+      lives = 3;
+      done.clear();
+      setFeedback('Selectează o componentă și apoi numărul corespunzător.', false);
+      render();
+    }
+
+    document.getElementById('unlim').onchange = render;
+    render();
+  </script>
+</body>
+</html>
